@@ -2456,6 +2456,11 @@
           enterChat(state.user);
           document.body.dataset.calling = "true";
           callSeconds = 0;
+          fetch("/api/event", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ type: "call" })
+          }).catch(() => {});
           $("callTimer").textContent = "00:00";
           playTick();
           clearInterval(callTimerId);

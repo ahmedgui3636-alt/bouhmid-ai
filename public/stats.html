@@ -1,0 +1,1009 @@
+<!DOCTYPE html>
+<html lang="ar-TN" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>بوحميد · الإحصائيات</title>
+  <meta name="theme-color" content="#1f5a4c" />
+  <meta name="robots" content="noindex, nofollow" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23d8382a' stroke='%236d140b' stroke-width='4'/%3E%3Ctext x='32' y='43' text-anchor='middle' fill='%23ffffff' font-size='34' font-weight='bold' font-family='serif'%3E%D8%A8%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Rakkas&family=Readex+Pro:wght@300..700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --up: #c9dfd2;
+      --low: #1f5a4c;
+      --edge: #12392f;
+      --tel: #d8382a;
+      --enamel: #1746a2;
+      --enamel-lip: #0c2a66;
+      --enamel-white: #f8fbff;
+      --brass: #f0b43c;
+      --brass-hi: #f8cb66;
+      --brass-ink: #2b1c00;
+      --page: #f4f8f5;
+      --card: #ffffff;
+      --ink: #12241e;
+      --soft: #51665d;
+      --line: #cbd8d0;
+      --field: #eaf2ed;
+      --ok: #1d8a55;
+      --bad: #b9281a;
+      --shadow: rgba(18, 57, 47, 0.12);
+      --sign-font: "Rakkas", "Aref Ruqaa", Georgia, serif;
+      --body-font: "Readex Pro", system-ui, "Segoe UI", Tahoma, sans-serif;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --up: #1d4238;
+        --low: #0e2a23;
+        --edge: #061712;
+        --page: #0c1613;
+        --card: #13221d;
+        --ink: #e9f2ed;
+        --soft: #9ab0a6;
+        --line: #294038;
+        --field: #1b2f28;
+        --ok: #3fcf8e;
+        --bad: #ff8b7b;
+        --shadow: rgba(0, 0, 0, 0.42);
+      }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: var(--body-font);
+      background:
+        linear-gradient(180deg, var(--up) 0 180px, var(--page) 180px 100%);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .wrap {
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .plaque {
+      background: linear-gradient(180deg, #1d53bb 0%, var(--enamel) 100%);
+      color: var(--enamel-white);
+      border: 3px solid var(--enamel-white);
+      box-shadow: 0 3px 0 var(--enamel-lip), 0 8px 18px var(--shadow);
+      border-radius: 12px;
+      padding: 6px 16px;
+      font-family: var(--sign-font);
+      font-size: 1.45rem;
+      line-height: 1.1;
+      letter-spacing: 0.2px;
+    }
+
+    .brand-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .brand-title {
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+
+    .brand-sub {
+      color: var(--soft);
+      font-size: 0.82rem;
+    }
+
+    .actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--ink);
+      padding: 8px 13px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 2px 6px var(--shadow);
+      transition: transform 0.12s ease, opacity 0.12s ease;
+    }
+
+    .btn:hover { transform: translateY(-1px); }
+    .btn:active { transform: translateY(0); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; transform: none; }
+
+    .btn-primary {
+      background: var(--enamel);
+      border-color: var(--enamel-lip);
+      color: #fff;
+    }
+
+    .btn-brass {
+      background: linear-gradient(180deg, var(--brass-hi), var(--brass));
+      border-color: #c28710;
+      color: var(--brass-ink);
+    }
+
+    .btn-danger {
+      color: var(--bad);
+    }
+
+    .state-card {
+      max-width: 460px;
+      margin: 48px auto;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 32px 24px;
+      text-align: center;
+      box-shadow: 0 12px 30px var(--shadow);
+    }
+
+    .state-card .plaque {
+      display: inline-block;
+      margin-bottom: 16px;
+      font-size: 1.8rem;
+    }
+
+    .state-card h1 {
+      font-family: var(--sign-font);
+      font-size: 1.7rem;
+      margin: 0 0 8px;
+    }
+
+    .state-card p {
+      color: var(--soft);
+      font-size: 0.94rem;
+      line-height: 1.65;
+      margin: 0 0 20px;
+    }
+
+    .hidden { display: none !important; }
+
+    .status-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 12px var(--shadow);
+      font-size: 0.85rem;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--ok);
+      box-shadow: 0 0 0 4px rgba(29, 138, 85, 0.18);
+      flex: 0 0 auto;
+    }
+
+    .dot.warn {
+      background: var(--brass);
+      box-shadow: 0 0 0 4px rgba(240, 180, 60, 0.25);
+    }
+
+    .status-note {
+      color: var(--soft);
+      font-size: 0.8rem;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .kpi {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 0 4px 14px var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .kpi-label {
+      color: var(--soft);
+      font-size: 0.82rem;
+      font-weight: 500;
+    }
+
+    .kpi-value {
+      font-size: 1.9rem;
+      font-weight: 700;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+      direction: ltr;
+      text-align: right;
+    }
+
+    .kpi-hint {
+      font-size: 0.76rem;
+      color: var(--soft);
+    }
+
+    .mini-row {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .mini-card {
+      background: var(--field);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 11px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.86rem;
+    }
+
+    .mini-card strong {
+      font-size: 1.05rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 4px 14px var(--shadow);
+      margin-bottom: 16px;
+    }
+
+    .grid-2 .panel { margin-bottom: 0; }
+
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .panel h2 {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .panel-sub {
+      color: var(--soft);
+      font-size: 0.78rem;
+    }
+
+    .hours-chart {
+      display: grid;
+      grid-template-columns: repeat(24, minmax(0, 1fr));
+      gap: 4px;
+      align-items: end;
+      height: 150px;
+      padding-top: 10px;
+    }
+
+    .hour-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      height: 100%;
+      gap: 5px;
+    }
+
+    .hour-bar {
+      width: 100%;
+      min-height: 4px;
+      border-radius: 5px 5px 2px 2px;
+      background: linear-gradient(180deg, var(--low), var(--edge));
+      transition: height 0.25s ease;
+    }
+
+    .hour-bar.empty {
+      background: var(--field);
+    }
+
+    .hour-lbl {
+      font-size: 0.62rem;
+      color: var(--soft);
+      direction: ltr;
+      line-height: 1;
+    }
+
+    .list-bars {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .bar-row {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .bar-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      gap: 8px;
+    }
+
+    .bar-name {
+      font-weight: 600;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+
+    .bar-track {
+      height: 10px;
+      border-radius: 999px;
+      background: var(--field);
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--enamel), #3872e0);
+    }
+
+    .split-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .split-bar {
+      display: flex;
+      height: 14px;
+      border-radius: 999px;
+      overflow: hidden;
+      background: var(--field);
+      margin: 10px 0 8px;
+    }
+
+    .split-a { background: var(--enamel); }
+    .split-b { background: var(--brass); }
+
+    .split-legend {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.84rem;
+      color: var(--soft);
+    }
+
+    .split-legend strong { color: var(--ink); }
+
+    .table-wrap {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 580px;
+      font-size: 0.86rem;
+    }
+
+    th, td {
+      padding: 10px 10px;
+      border-bottom: 1px solid var(--line);
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    th {
+      color: var(--soft);
+      font-weight: 600;
+      font-size: 0.78rem;
+    }
+
+    tr:last-child td { border-bottom: none; }
+
+    .empty-msg {
+      color: var(--soft);
+      font-size: 0.88rem;
+      padding: 14px 0;
+      text-align: center;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--edge);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+      z-index: 50;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .toast.show { opacity: 1; }
+
+    .footnote {
+      text-align: center;
+      color: var(--soft);
+      font-size: 0.78rem;
+      line-height: 1.6;
+      margin-top: 12px;
+    }
+
+    @media (max-width: 780px) {
+      .kpi-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-2 { grid-template-columns: 1fr; }
+      .split-grid { grid-template-columns: 1fr; }
+      .mini-row { grid-template-columns: 1fr; }
+      .hours-chart { height: 120px; gap: 2px; }
+      .hour-lbl { font-size: 0.56rem; }
+      .kpi-value { font-size: 1.65rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="/">
+        <span class="plaque">بوحميد</span>
+        <span class="brand-meta">
+          <span class="brand-title">لوحة الإحصائيات</span>
+          <span class="brand-sub">خاصة بصاحب الموقع فقط</span>
+        </span>
+      </a>
+      <div class="actions" id="adminActions" style="display:none;">
+        <button id="refreshBtn" class="btn" type="button">تحديث</button>
+        <button id="saveBtn" class="btn btn-brass" type="button">حفظ لليوم</button>
+        <button id="logoutBtn" class="btn btn-danger" type="button">خروج</button>
+      </div>
+    </header>
+
+    <section id="loadingView" class="state-card">
+      <span class="plaque">بوحميد</span>
+      <h1>نثبتو في الحساب...</h1>
+      <p>ثانية برك ونورّيوك النتايج متاع اليوم.</p>
+    </section>
+
+    <section id="loginView" class="state-card hidden">
+      <span class="plaque">بوحميد</span>
+      <h1>أهلا يا بوحميد</h1>
+      <p>ادخل بحساب Google متاع صاحب الموقع باش تشوف عدد الزيارات، منين جاو العباد، والميساجات اليوم.</p>
+      <button id="loginBtn" class="btn btn-primary" type="button">دخول بـ Google</button>
+      <p id="loginErr" style="color:var(--bad);margin:14px 0 0;font-size:0.84rem;"></p>
+    </section>
+
+    <section id="deniedView" class="state-card hidden">
+      <span class="plaque">بوحميد</span>
+      <h1>مش مسموح هنا</h1>
+      <p id="deniedText">الصفحة هذي خاصة بصاحب الموقع برك. بدّل الحساب باش تنجّم تشوف الإحصائيات.</p>
+      <button id="deniedLogoutBtn" class="btn btn-danger" type="button">خروج وتبديل الحساب</button>
+    </section>
+
+    <main id="dashboardView" class="hidden">
+      <div class="status-bar">
+        <div class="status-pill">
+          <span id="healthDot" class="dot"></span>
+          <span id="healthText">السيرفر خدّام</span>
+        </div>
+        <div class="status-note" id="metaLine">جاري التحديث...</div>
+      </div>
+
+      <section class="kpi-grid">
+        <article class="kpi">
+          <span class="kpi-label">الزيارات اليوم</span>
+          <span class="kpi-value" id="kpiVisits">0</span>
+          <span class="kpi-hint">مرّات تفتح فيها الموقع</span>
+        </article>
+        <article class="kpi">
+          <span class="kpi-label">الزوّار الفريدين</span>
+          <span class="kpi-value" id="kpiUnique">0</span>
+          <span class="kpi-hint">من غير حفظ أي IP</span>
+        </article>
+        <article class="kpi">
+          <span class="kpi-label">الميساجات</span>
+          <span class="kpi-value" id="kpiMessages">0</span>
+          <span class="kpi-hint">محادثات وصلت لبوحميد</span>
+        </article>
+        <article class="kpi">
+          <span class="kpi-label">سرعة الردّ</span>
+          <span class="kpi-value" id="kpiLatency">—</span>
+          <span class="kpi-hint">معدّل وقت الإجابة</span>
+        </article>
+      </section>
+
+      <section class="mini-row">
+        <div class="mini-card">
+          <span>مكالمات التليفون</span>
+          <strong id="kpiCalls">0</strong>
+        </div>
+        <div class="mini-card">
+          <span>ردود ناجحة</span>
+          <strong id="kpiAiOk">0</strong>
+        </div>
+        <div class="mini-card">
+          <span>أخطاء ردّ</span>
+          <strong id="kpiAiFail">0</strong>
+        </div>
+      </section>
+
+      <section class="grid-2">
+        <article class="panel">
+          <div class="panel-head">
+            <h2>الحركة بالساعة (بتوقيت تونس)</h2>
+            <span class="panel-sub" id="todayDateLbl"></span>
+          </div>
+          <div class="hours-chart" id="hoursChart"></div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-head">
+            <h2>منين جاو الزوّار؟</h2>
+            <span class="panel-sub">مصدر الدخول</span>
+          </div>
+          <div id="referrersList" class="list-bars"></div>
+        </article>
+      </section>
+
+      <section class="split-grid">
+        <article class="panel" style="margin-bottom:0;">
+          <div class="panel-head" style="margin-bottom:4px;">
+            <h2>اللغة المستعملة</h2>
+            <span class="panel-sub">في الميساجات</span>
+          </div>
+          <div class="split-bar">
+            <div id="langBarAr" class="split-a" style="width:50%;"></div>
+            <div id="langBarTn" class="split-b" style="width:50%;"></div>
+          </div>
+          <div class="split-legend">
+            <span>عربي: <strong id="langArTxt">0</strong></span>
+            <span>Arabizi: <strong id="langTnTxt">0</strong></span>
+          </div>
+        </article>
+
+        <article class="panel" style="margin-bottom:0;">
+          <div class="panel-head" style="margin-bottom:4px;">
+            <h2>الجهاز</h2>
+            <span class="panel-sub">في الزيارات</span>
+          </div>
+          <div class="split-bar">
+            <div id="devBarMob" class="split-a" style="width:50%;"></div>
+            <div id="devBarDesk" class="split-b" style="width:50%;"></div>
+          </div>
+          <div class="split-legend">
+            <span>تليفون: <strong id="devMobTxt">0</strong></span>
+            <span>بيسي: <strong id="devDeskTxt">0</strong></span>
+          </div>
+        </article>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>أرشيف الأيام الفايتة</h2>
+          <span class="panel-sub" id="archiveStatus">محفوظ أوتوماتيك وقت تفتح الصفحة</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>النهار</th>
+                <th>الزيارات</th>
+                <th>الزوّار</th>
+                <th>الميساجات</th>
+                <th>المكالمات</th>
+                <th>عربي / Arabizi</th>
+                <th>سرعة الردّ</th>
+              </tr>
+            </thead>
+            <tbody id="historyBody"></tbody>
+          </table>
+        </div>
+        <div id="historyEmpty" class="empty-msg hidden">مازال ما فماش أيام محفوظة قبل. كل مرّة تفتح الصفحة، يتسجّل نهارك لهنا.</div>
+      </section>
+
+      <p class="footnote">
+        الأرقام الحيّة تتحسب من آخر مرّة فاق فيها السيرفر. كيف تفتح الصفحة ولا تنزل «حفظ لليوم»، ندمجو أكبر رقم محفوظ متاع اليوم باش ما يضيع حتى شي إذا عاود السيرفر فاق.
+      </p>
+    </main>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="/firebase-client.js"></script>
+  <script>
+    (function () {
+      const $ = (id) => document.getElementById(id);
+      let latestLive = null;
+      let latestHistory = [];
+      let toastTimer = null;
+
+      function showToast(msg) {
+        const el = $("toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => el.classList.remove("show"), 2600);
+      }
+
+      function showView(name) {
+        ["loadingView", "loginView", "deniedView", "dashboardView"].forEach((id) => {
+          $(id).classList.toggle("hidden", id !== name);
+        });
+        $("adminActions").style.display = name === "dashboardView" ? "flex" : "none";
+      }
+
+      function formatLatency(ms) {
+        const n = Number(ms) || 0;
+        if (n <= 0) return "—";
+        return `${(n / 1000).toFixed(1)} ث`;
+      }
+
+      function formatUptime(sec) {
+        const s = Math.max(0, Math.floor(Number(sec) || 0));
+        const h = Math.floor(s / 3600);
+        const m = Math.floor((s % 3600) / 60);
+        if (h > 0) return `${h} س و ${m} دق`;
+        if (m > 0) return `${m} دق`;
+        return `${s} ث`;
+      }
+
+      function mergeTodayStat(live, existing) {
+        if (!existing) {
+          return {
+            date: live.date,
+            visits: live.visits,
+            uniqueVisitors: live.uniqueVisitors,
+            messages: live.messages,
+            langAr: live.langAr,
+            langTn: live.langTn,
+            mobile: live.mobile,
+            desktop: live.desktop,
+            calls: live.calls,
+            aiOk: live.aiOk,
+            aiFail: live.aiFail,
+            avgLatencyMs: live.avgLatencyMs
+          };
+        }
+        const m = (k) => Math.max(Number(live[k]) || 0, Number(existing[k]) || 0);
+        return {
+          date: live.date,
+          visits: m("visits"),
+          uniqueVisitors: m("uniqueVisitors"),
+          messages: m("messages"),
+          langAr: m("langAr"),
+          langTn: m("langTn"),
+          mobile: m("mobile"),
+          desktop: m("desktop"),
+          calls: m("calls"),
+          aiOk: m("aiOk"),
+          aiFail: m("aiFail"),
+          avgLatencyMs: (Number(live.avgLatencyMs) || 0) > 0
+            ? Number(live.avgLatencyMs)
+            : (Number(existing.avgLatencyMs) || 0)
+        };
+      }
+
+      function renderLive(data) {
+        $("kpiVisits").textContent = String(data.visits || 0);
+        $("kpiUnique").textContent = String(data.uniqueVisitors || 0);
+        $("kpiMessages").textContent = String(data.messages || 0);
+        $("kpiLatency").textContent = formatLatency(data.avgLatencyMs);
+        $("kpiCalls").textContent = String(data.calls || 0);
+        $("kpiAiOk").textContent = String(data.aiOk || 0);
+        $("kpiAiFail").textContent = String(data.aiFail || 0);
+        $("todayDateLbl").textContent = data.date || "";
+
+        const aiReady = Boolean(data.aiConfigured);
+        $("healthDot").classList.toggle("warn", !aiReady);
+        $("healthText").textContent = aiReady
+          ? `السيرفر والذكاء خدّامين (${data.model || "AI"})`
+          : "السيرفر خدّام — الذكاء موش مربوط";
+        $("metaLine").textContent = `شاعل منذ ${formatUptime(data.uptimeSeconds)} · أرقام حيّة`;
+
+        // Hours chart shifted from UTC to Tunisia (UTC+1)
+        const hourlyUtc = Array.isArray(data.hourly) ? data.hourly : new Array(24).fill(0);
+        const hourlyTn = new Array(24).fill(0);
+        for (let h = 0; h < 24; h++) {
+          hourlyTn[(h + 1) % 24] = Number(hourlyUtc[h]) || 0;
+        }
+        const maxH = Math.max(1, ...hourlyTn);
+        const chartEl = $("hoursChart");
+        chartEl.textContent = "";
+        for (let h = 0; h < 24; h++) {
+          const val = hourlyTn[h];
+          const col = document.createElement("div");
+          col.className = "hour-col";
+          col.title = `${String(h).padStart(2, "0")}:00 — ${val} زيارة`;
+
+          const bar = document.createElement("div");
+          bar.className = val > 0 ? "hour-bar" : "hour-bar empty";
+          bar.style.height = val > 0 ? `${Math.max(12, Math.round((val / maxH) * 100))}%` : "6px";
+
+          const lbl = document.createElement("span");
+          lbl.className = "hour-lbl";
+          lbl.textContent = h % 4 === 0 ? String(h) : "";
+
+          col.appendChild(bar);
+          col.appendChild(lbl);
+          chartEl.appendChild(col);
+        }
+
+        // Referrers list (safe textContent only)
+        const refEntries = Object.entries(data.referrers || {})
+          .sort((a, b) => Number(b[1]) - Number(a[1]))
+          .slice(0, 6);
+        const refEl = $("referrersList");
+        refEl.textContent = "";
+        if (refEntries.length === 0) {
+          const empty = document.createElement("div");
+          empty.className = "empty-msg";
+          empty.textContent = "مازال ما فماش زيارات اليوم — ابعث الرابط وارجع شوف.";
+          refEl.appendChild(empty);
+        } else {
+          const maxRef = Math.max(1, Number(refEntries[0][1]) || 1);
+          refEntries.forEach(([label, count]) => {
+            const row = document.createElement("div");
+            row.className = "bar-row";
+
+            const meta = document.createElement("div");
+            meta.className = "bar-meta";
+
+            const nameSpan = document.createElement("span");
+            nameSpan.className = "bar-name";
+            nameSpan.textContent = label === "Direct" ? "مباشر (Direct)" : label;
+
+            const countSpan = document.createElement("strong");
+            countSpan.textContent = String(count);
+
+            const track = document.createElement("div");
+            track.className = "bar-track";
+
+            const fill = document.createElement("div");
+            fill.className = "bar-fill";
+            fill.style.width = `${Math.max(8, Math.round((Number(count) / maxRef) * 100))}%`;
+
+            meta.appendChild(nameSpan);
+            meta.appendChild(countSpan);
+            track.appendChild(fill);
+            row.appendChild(meta);
+            row.appendChild(track);
+            refEl.appendChild(row);
+          });
+        }
+
+        // Splits
+        const ar = Number(data.langAr) || 0;
+        const tn = Number(data.langTn) || 0;
+        const langTotal = ar + tn;
+        $("langArTxt").textContent = String(ar);
+        $("langTnTxt").textContent = String(tn);
+        $("langBarAr").style.width = langTotal > 0 ? `${Math.round((ar / langTotal) * 100)}%` : "50%";
+        $("langBarTn").style.width = langTotal > 0 ? `${Math.round((tn / langTotal) * 100)}%` : "50%";
+
+        const mob = Number(data.mobile) || 0;
+        const desk = Number(data.desktop) || 0;
+        const devTotal = mob + desk;
+        $("devMobTxt").textContent = String(mob);
+        $("devDeskTxt").textContent = String(desk);
+        $("devBarMob").style.width = devTotal > 0 ? `${Math.round((mob / devTotal) * 100)}%` : "50%";
+        $("devBarDesk").style.width = devTotal > 0 ? `${Math.round((desk / devTotal) * 100)}%` : "50%";
+      }
+
+      function renderHistory(rows) {
+        const body = $("historyBody");
+        body.textContent = "";
+        const empty = $("historyEmpty");
+        if (!Array.isArray(rows) || rows.length === 0) {
+          empty.classList.remove("hidden");
+          return;
+        }
+        empty.classList.add("hidden");
+        rows.forEach((r) => {
+          const tr = document.createElement("tr");
+          const cells = [
+            r.date || "—",
+            String(r.visits || 0),
+            String(r.uniqueVisitors || 0),
+            String(r.messages || 0),
+            String(r.calls || 0),
+            `${r.langAr || 0} / ${r.langTn || 0}`,
+            formatLatency(r.avgLatencyMs)
+          ];
+          cells.forEach((val, idx) => {
+            const td = document.createElement("td");
+            td.textContent = val;
+            if (idx === 0 || idx === 5) td.style.direction = "ltr";
+            tr.appendChild(td);
+          });
+          body.appendChild(tr);
+        });
+      }
+
+      async function archiveToday(silent = true) {
+        if (!latestLive || !window.BouhmidCloud) return;
+        const existing = latestHistory.find((r) => r.date === latestLive.date);
+        const merged = mergeTodayStat(latestLive, existing);
+        const ok = await window.BouhmidCloud.saveDailyStat(merged);
+        if (ok) {
+          $("archiveStatus").textContent = `آخر حفظ: ${new Date().toLocaleTimeString("fr-TN", { hour: "2-digit", minute: "2-digit" })}`;
+          if (!silent) showToast("تسجّلت أرقام اليوم");
+          latestHistory = await window.BouhmidCloud.loadDailyStats(30);
+          renderHistory(latestHistory);
+        } else if (!silent) {
+          showToast("ما نجّمناش نحفظو اليوم");
+        }
+      }
+
+      async function loadDashboard(autoArchive = true) {
+        if (!window.BouhmidCloud) return;
+        $("refreshBtn").disabled = true;
+        try {
+          const token = await window.BouhmidCloud.getIdToken(false);
+          if (!token) {
+            showView("loginView");
+            return;
+          }
+          const resp = await fetch("/api/admin/stats", {
+            headers: { Authorization: `Bearer ${token}` },
+            cache: "no-store"
+          });
+          if (resp.status === 403) {
+            showView("deniedView");
+            return;
+          }
+          if (resp.status === 401) {
+            showView("loginView");
+            return;
+          }
+          if (!resp.ok) {
+            throw new Error(`HTTP ${resp.status}`);
+          }
+          const live = await resp.json();
+          latestLive = live;
+          renderLive(live);
+          showView("dashboardView");
+
+          try {
+            latestHistory = await window.BouhmidCloud.loadDailyStats(30);
+            renderHistory(latestHistory);
+            if (autoArchive && (live.visits > 0 || live.messages > 0 || live.calls > 0)) {
+              await archiveToday(true);
+            }
+          } catch (_) {
+            $("archiveStatus").textContent = "الأرشيف موش متوفّر توّا";
+          }
+        } catch (err) {
+          showToast("صار مشكل في تحميل الأرقام، عاود جرّب");
+        } finally {
+          $("refreshBtn").disabled = false;
+        }
+      }
+
+      function bindCloud() {
+        const cloud = window.BouhmidCloud;
+        if (!cloud) return;
+        cloud.ensureLocalhostRedirect();
+
+        cloud.subscribeAuth((user) => {
+          if (!user) {
+            showView("loginView");
+            return;
+          }
+          loadDashboard(true);
+        });
+
+        $("loginBtn").addEventListener("click", async () => {
+          $("loginErr").textContent = "";
+          try {
+            await cloud.signInWithGoogle();
+          } catch (err) {
+            $("loginErr").textContent = "ما تنجّمش تدخل توّا. تأكّد اللي النافذة ما تسكّرتش وعاود جرّب.";
+          }
+        });
+
+        const handleLogout = async () => {
+          await cloud.signOutUser();
+          showView("loginView");
+        };
+        $("logoutBtn").addEventListener("click", handleLogout);
+        $("deniedLogoutBtn").addEventListener("click", handleLogout);
+
+        $("refreshBtn").addEventListener("click", () => {
+          loadDashboard(false).then(() => showToast("تحدّثت الأرقام"));
+        });
+
+        $("saveBtn").addEventListener("click", async () => {
+          $("saveBtn").disabled = true;
+          try {
+            await archiveToday(false);
+          } catch (_) {
+            showToast("ما نجّمناش نحفظو اليوم");
+          } finally {
+            $("saveBtn").disabled = false;
+          }
+        });
+      }
+
+      if (window.BouhmidCloud) {
+        bindCloud();
+      } else {
+        window.addEventListener("bouhmid-cloud-ready", bindCloud, { once: true });
+        setTimeout(() => {
+          if (!window.BouhmidCloud) showView("loginView");
+        }, 4000);
+      }
+    })();
+  </script>
+</body>
+</html>
