@@ -1,0 +1,17 @@
+{
+  "name": "bouhmid-site",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Bouhmid — ChatGPT el Bouzar (Tunisian AI chat web app)",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "bun build src/firebase-client.js --outfile=public/firebase-client.js --minify --target=browser",
+    "start": "node server.js"
+  },
+  "devDependencies": {
+    "firebase": "^11.9.1"
+  }
+}

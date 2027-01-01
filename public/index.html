@@ -1,0 +1,2712 @@
+<!DOCTYPE html>
+<html lang="ar-TN" dir="rtl" data-script="ar">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>بوحميد · شات جيبيتي البوزار</title>
+  <meta name="description" content="بوحميد — شات جيبيتي البوزار: ذكاء اصطناعي تونسي يحكي معاك بالدارجة التونسية، مجاني وبالصوت والكتيبة." />
+  <meta name="theme-color" content="#1f5a4c" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23d8382a' stroke='%236d140b' stroke-width='4'/%3E%3Ctext x='32' y='43' text-anchor='middle' fill='%23ffffff' font-size='34' font-weight='bold' font-family='serif'%3E%D8%A8%3C/text%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Rakkas&family=Readex+Pro:wght@300..700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --up: #c9dfd2;
+      --low: #1f5a4c;
+      --edge: #12392f;
+      --lamp: transparent;
+      --tel: #d8382a;
+      --tel-hi: #ee5a45;
+      --tel-lo: #ad2618;
+      --tel-deep: #6d140b;
+      --enamel: #1746a2;
+      --enamel-lip: #0c2a66;
+      --enamel-white: #f8fbff;
+      --brass: #f0b43c;
+      --brass-hi: #f8cb66;
+      --brass-lo: #d99b1e;
+      --brass-ink: #2b1c00;
+      --page: #ffffff;
+      --ink: #12241e;
+      --soft: #51665d;
+      --line: #cbd8d0;
+      --field: #f2f7f4;
+      --his: #e3efe7;
+      --mine: #1746a2;
+      --mine-ink: #ffffff;
+      --act: #1746a2;
+      --red: #b9281a;
+      --ok: #1d8a55;
+      --shadow: rgba(18, 57, 47, 0.18);
+      --sign-font: "Rakkas", "Aref Ruqaa", "Geeza Pro", "Noto Naskh Arabic", Georgia, serif;
+      --body-font: "Readex Pro", system-ui, "Segoe UI", "Noto Sans Arabic", Tahoma, sans-serif;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --up: #1d4238;
+        --low: #0e2a23;
+        --edge: #061712;
+        --lamp: rgba(255, 208, 122, 0.24);
+        --page: #0c1613;
+        --ink: #e9f2ed;
+        --soft: #9ab0a6;
+        --line: #294038;
+        --his: #1a2d26;
+        --mine: #2a59c4;
+        --mine-ink: #ffffff;
+        --act: #7ea6ff;
+        --red: #ff8b7b;
+        --field: #14231e;
+        --shadow: rgba(0, 0, 0, 0.45);
+      }
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      background: var(--page);
+      color: var(--ink);
+      font-family: var(--body-font);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, textarea {
+      font-family: inherit;
+      font-size: inherit;
+    }
+
+    /* Main split-screen layout */
+    .shell {
+      display: grid;
+      grid-template-columns: minmax(380px, 46fr) 54fr;
+      height: 100dvh;
+      overflow: hidden;
+      background: var(--page);
+    }
+
+    /* ================= CLINIC WALL PANEL ================= */
+    #wall {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      background:
+        radial-gradient(ellipse 70% 42% at 50% 0%, var(--lamp), transparent 72%),
+        linear-gradient(180deg, var(--up) 0%, var(--up) 72%, var(--edge) 72%, var(--edge) 74%, var(--low) 74%, var(--low) 100%);
+      overflow: hidden;
+      user-select: none;
+    }
+
+    /* Subtle plaster wall texture */
+    #wall::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        radial-gradient(rgba(18, 57, 47, 0.04) 1px, transparent 1px),
+        radial-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+      background-size: 24px 24px, 31px 31px;
+      background-position: 0 0, 12px 15px;
+      pointer-events: none;
+    }
+
+    .wall-top {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 26px 28px 0;
+    }
+
+    /* Cobalt Blue Enamel Plaque */
+    .plaque {
+      position: relative;
+      background: linear-gradient(165deg, #2157bf 0%, var(--enamel) 55%, #123782 100%);
+      color: var(--enamel-white);
+      border-radius: 12px;
+      padding: 10px 22px 11px;
+      box-shadow:
+        0 5px 0 var(--enamel-lip),
+        0 12px 24px rgba(10, 28, 66, 0.28),
+        inset 0 1px 0 rgba(255, 255, 255, 0.35);
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      transform-origin: top center;
+      animation: plaqueDrop 0.7s cubic-bezier(0.22, 1.35, 0.36, 1) both;
+      cursor: default;
+    }
+
+    .plaque::before {
+      content: "";
+      position: absolute;
+      inset: 4px;
+      border: 2px solid rgba(248, 251, 255, 0.88);
+      border-radius: 8px;
+      pointer-events: none;
+    }
+
+    .plaque::after {
+      content: "";
+      position: absolute;
+      top: 5px;
+      left: 12px;
+      right: 12px;
+      height: 36%;
+      border-radius: 6px;
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.22), transparent);
+      pointer-events: none;
+    }
+
+    .rivet {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #ffffff, #8ea1b8 70%, #3d4d63);
+      box-shadow: 0 1px 1px rgba(0, 0, 0, 0.45);
+      z-index: 2;
+    }
+    .rivet.tl { top: 8px; left: 8px; }
+    .rivet.tr { top: 8px; right: 8px; }
+    .rivet.bl { bottom: 8px; left: 8px; }
+    .rivet.br { bottom: 8px; right: 8px; }
+
+    .plaque-ar {
+      font-family: var(--sign-font);
+      font-size: 26px;
+      font-weight: 800;
+      line-height: 1.05;
+      letter-spacing: 0.01em;
+    }
+
+    .plaque-sep {
+      width: 1.5px;
+      height: 22px;
+      background: rgba(248, 251, 255, 0.45);
+    }
+
+    .plaque-en {
+      font-family: var(--body-font);
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      direction: ltr;
+    }
+
+    .plaque-sub {
+      position: absolute;
+      bottom: -20px;
+      left: 50%;
+      transform: translateX(-50%);
+      white-space: nowrap;
+      font-size: 12px;
+      font-weight: 700;
+      color: #12392f;
+      background: rgba(248, 251, 255, 0.72);
+      border: 1px solid rgba(18, 57, 47, 0.14);
+      padding: 1px 10px;
+      border-radius: 999px;
+      box-shadow: 0 2px 6px rgba(18, 57, 47, 0.1);
+    }
+    @media (prefers-color-scheme: dark) {
+      .plaque-sub {
+        color: #e9f2ed;
+        background: rgba(14, 42, 35, 0.85);
+        border-color: rgba(255, 255, 255, 0.14);
+      }
+    }
+
+    /* Swinging Open/Closed Sign */
+    .sign-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transform-origin: top center;
+      animation: swingIn 1.4s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 0;
+      color: inherit;
+    }
+    .sign-wrap:focus-visible {
+      outline: 3px solid var(--brass);
+      outline-offset: 6px;
+      border-radius: 8px;
+    }
+
+    .sign-nail {
+      display: block;
+      width: 96px;
+      height: 36px;
+      overflow: visible;
+    }
+
+    .sign-card {
+      margin-top: -2px;
+      min-width: 112px;
+      padding: 8px 18px;
+      background: var(--enamel-white);
+      border: 2px solid #dfe6e2;
+      border-radius: 8px;
+      box-shadow: 0 6px 14px rgba(12, 34, 28, 0.2), 0 2px 0 rgba(12, 34, 28, 0.12);
+      text-align: center;
+      font-family: var(--sign-font);
+      font-size: 21px;
+      font-weight: 800;
+      color: var(--ok);
+      transition: transform 0.25s cubic-bezier(0.22, 1.35, 0.36, 1), color 0.2s ease;
+    }
+
+    .sign-wrap[data-open="false"] .sign-card {
+      color: var(--tel-lo);
+    }
+
+    .sign-wrap:hover .sign-card {
+      transform: rotate(-3deg) scale(1.03);
+    }
+
+    .sign-hint {
+      margin-top: 5px;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--edge);
+      opacity: 0.72;
+    }
+    @media (prefers-color-scheme: dark) {
+      .sign-hint { color: #b9d1c6; }
+    }
+
+    /* Center Telephone Stage */
+    .phone-stage {
+      position: relative;
+      z-index: 2;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding-bottom: 0;
+    }
+
+    .phone-box {
+      position: relative;
+      width: min(370px, 84%);
+      margin-bottom: -14px;
+      transform-origin: bottom center;
+      animation: phoneLand 0.78s cubic-bezier(0.22, 1.28, 0.36, 1) 0.1s both;
+    }
+
+    #phone {
+      width: 100%;
+      height: auto;
+      display: block;
+      filter: drop-shadow(0 18px 24px rgba(12, 35, 29, 0.26));
+    }
+
+    /* Handset lifts when calling */
+    #handset {
+      transform-origin: 185px 104px;
+      transition: transform 0.45s cubic-bezier(0.22, 1.35, 0.36, 1);
+    }
+
+    body[data-calling="true"] #handset {
+      transform: translateY(-28px) rotate(-7deg);
+    }
+
+    body[data-calling="true"] #phone {
+      animation: phoneRing 0.18s linear infinite alternate;
+    }
+
+    #dialPlate {
+      transform-origin: 205px 212px;
+      transition: transform 0.55s cubic-bezier(0.25, 1.4, 0.4, 1);
+    }
+
+    .dial-hole {
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+    .dial-hole:hover circle {
+      fill: #fff6dc;
+    }
+
+    /* Overlay center button on rotary dial — exact SVG center (205/400=51.25%, 184/320=57.5%) */
+    #dialCenterBtn {
+      position: absolute;
+      left: 51.25%;
+      top: 57.5%;
+      width: 19.5%;
+      aspect-ratio: 1 / 1;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      border: 3px solid var(--tel-deep);
+      background: radial-gradient(circle at 35% 30%, #ffffff, #edf2ff 72%, #d9e2f5);
+      color: var(--enamel);
+      font-family: var(--sign-font);
+      font-weight: 800;
+      font-size: clamp(13px, 1.55vw, 19px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      line-height: 1.02;
+      cursor: pointer;
+      box-shadow: inset 0 2px 6px rgba(13, 35, 84, 0.16);
+      transition: transform 0.2s cubic-bezier(0.22, 1.4, 0.36, 1), background 0.2s ease, color 0.2s ease;
+      padding: 0;
+    }
+
+    #dialCenterBtn[data-open="true"] {
+      color: var(--tel-lo);
+      animation: dialPulse 2.2s ease-in-out infinite;
+    }
+
+    #dialCenterBtn[data-open="true"]:hover {
+      background: radial-gradient(circle at 35% 30%, #fff6dc, var(--brass-hi) 75%, var(--brass));
+      color: var(--brass-ink);
+      transform: translate(-50%, -50%) scale(1.06);
+    }
+
+    #dialCenterBtn:active {
+      transform: translate(-50%, -50%) scale(0.94);
+    }
+
+    #dialCenterBtn small {
+      font-family: var(--body-font);
+      font-size: 9.5px;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      opacity: 0.85;
+      margin-top: 2px;
+      line-height: 1;
+    }
+
+    body[data-calling="true"] #dialCenterBtn {
+      background: var(--ok);
+      color: #ffffff;
+      border-color: #104d2f;
+      animation: dialPulseGreen 1.1s ease-in-out infinite;
+    }
+
+    /* Counter area */
+    .counter-band {
+      position: relative;
+      z-index: 2;
+      height: 28%;
+      min-height: 120px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 20px 20px 18px;
+    }
+
+    .counter-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 22px;
+      border-radius: 10px;
+      background: linear-gradient(180deg, var(--brass-hi) 0%, var(--brass) 60%, var(--brass-lo) 100%);
+      color: var(--brass-ink);
+      font-weight: 800;
+      font-size: 15px;
+      box-shadow: 0 3px 0 #9f6f0f, 0 8px 18px rgba(0, 0, 0, 0.24);
+      text-align: center;
+      line-height: 1.3;
+    }
+
+    .counter-pill .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--ok);
+      box-shadow: 0 0 0 3px rgba(29, 138, 85, 0.24);
+      flex-shrink: 0;
+    }
+
+    .counter-pill[data-open="false"] .dot {
+      background: var(--tel);
+      box-shadow: 0 0 0 3px rgba(216, 56, 42, 0.25);
+    }
+
+    /* ================= RIGHT / TALK PANEL ================= */
+    #talk {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      height: 100dvh;
+      overflow: hidden;
+      background: var(--page);
+    }
+
+    /* Floating top utility bar (Arabizi toggle + menu) */
+    .tools {
+      position: absolute;
+      top: 20px;
+      inset-inline-end: 22px;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pill-btn {
+      height: 40px;
+      padding: 0 16px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--his);
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: transform 0.14s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .pill-btn:hover {
+      border-color: var(--soft);
+    }
+    .pill-btn:active {
+      transform: scale(0.95);
+    }
+    .pill-btn:focus-visible {
+      outline: 3px solid var(--brass);
+      outline-offset: 2px;
+    }
+
+    body[data-page="door"] #menuBtn,
+    body[data-page="door"] #backDoorBtn {
+      display: none;
+    }
+
+    /* DOOR VIEW */
+    #door-page {
+      flex: 1;
+      overflow-y: auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 36px 26px;
+    }
+
+    body[data-page="chat"] #door-page {
+      display: none;
+    }
+
+    .ticket {
+      width: 100%;
+      max-width: 490px;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .ticket > * {
+      animation: rise 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    .ticket > *:nth-child(2) { animation-delay: 0.06s; }
+    .ticket > *:nth-child(3) { animation-delay: 0.12s; }
+    .ticket > *:nth-child(4) { animation-delay: 0.18s; }
+    .ticket > *:nth-child(5) { animation-delay: 0.24s; }
+    .ticket > *:nth-child(6) { animation-delay: 0.30s; }
+
+    .brand-head {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    h1 {
+      margin: 0;
+      font-family: var(--sign-font);
+      font-size: clamp(42px, 4.8vw, 56px);
+      font-weight: 900;
+      line-height: 1.04;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+
+    .brand-subtitle {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--sign-font);
+      font-size: clamp(21px, 2.3vw, 26px);
+      font-weight: 800;
+      color: var(--enamel);
+      margin: 0;
+    }
+    @media (prefers-color-scheme: dark) {
+      .brand-subtitle { color: var(--act); }
+    }
+
+    .intro {
+      margin: 0;
+      color: var(--ink);
+      font-size: 15.5px;
+      line-height: 1.55;
+    }
+
+    .intro strong {
+      font-weight: 800;
+    }
+
+    .fr {
+      display: block;
+      margin-top: 3px;
+      font-size: 13.5px;
+      color: var(--soft);
+      direction: ltr;
+      text-align: start;
+    }
+    html[dir="rtl"] .fr {
+      text-align: right;
+    }
+
+    .soon {
+      background: var(--brass);
+      color: var(--brass-ink);
+      border-radius: 12px;
+      padding: 11px 15px;
+      font-weight: 700;
+      font-size: 14.5px;
+      line-height: 1.48;
+      box-shadow: 0 2px 0 rgba(120, 82, 0, 0.25);
+    }
+
+    .entry-card {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      padding-top: 2px;
+    }
+
+    .entry-label {
+      font-weight: 700;
+      font-size: 14.5px;
+      color: var(--ink);
+      margin: 0;
+    }
+
+    .field-input {
+      width: 100%;
+      height: 48px;
+      padding: 0 16px;
+      border-radius: 12px;
+      border: 1.5px solid var(--line);
+      background: var(--field);
+      color: var(--ink);
+      font-size: 15.5px;
+      direction: ltr;
+      text-align: left;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .field-input::placeholder {
+      color: var(--soft);
+      opacity: 0.8;
+    }
+
+    .field-input:focus {
+      outline: none;
+      border-color: var(--act);
+      box-shadow: 0 0 0 3px rgba(23, 70, 162, 0.18);
+    }
+
+    /* Tactile 3D primary button (matches sboui.site) */
+    .main-btn {
+      width: 100%;
+      min-height: 48px;
+      padding: 10px 20px;
+      border-radius: 12px;
+      border: none;
+      background: var(--tel);
+      color: #ffffff;
+      font-size: 16.5px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 4px 0 var(--tel-lo);
+      transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.15s ease;
+    }
+
+    .main-btn:hover {
+      background: var(--tel-hi);
+    }
+
+    .main-btn:active {
+      transform: translateY(4px);
+      box-shadow: 0 0 0 var(--tel-lo);
+    }
+
+    .main-btn:focus-visible {
+      outline: 3px solid var(--brass);
+      outline-offset: 3px;
+    }
+
+    .ghost-btn {
+      width: 100%;
+      min-height: 50px;
+      padding: 7px 16px;
+      border-radius: 12px;
+      border: 1.5px solid var(--line);
+      background: transparent;
+      color: var(--ink);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 1px;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+    }
+
+    .ghost-btn strong {
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .ghost-btn small {
+      font-size: 13px;
+      color: var(--soft);
+    }
+
+    .ghost-btn:hover {
+      background: var(--his);
+      border-color: var(--soft);
+    }
+    .ghost-btn:active {
+      transform: scale(0.985);
+    }
+
+    .err-msg {
+      margin: 0;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--red);
+      min-height: 18px;
+    }
+
+    .terms {
+      margin: 2px 0 0;
+      font-size: 13.5px;
+      color: var(--soft);
+      line-height: 1.6;
+    }
+
+    .link-btn {
+      background: none;
+      border: none;
+      padding: 0 2px;
+      color: var(--act);
+      font-weight: 700;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      cursor: pointer;
+    }
+    .link-btn:hover {
+      opacity: 0.8;
+    }
+
+    /* ================= CHAT VIEW ================= */
+    #chat-page {
+      display: none;
+      flex: 1;
+      flex-direction: column;
+      height: 100%;
+      min-height: 0;
+    }
+
+    body[data-page="chat"] #chat-page {
+      display: flex;
+    }
+
+    .chat-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 22px;
+      padding-inline-end: 196px;
+      border-bottom: 1px solid var(--line);
+      background: var(--page);
+      flex-shrink: 0;
+    }
+
+    .chat-identity {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .chat-avatar {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(145deg, var(--enamel), #0f3278);
+      color: var(--enamel-white);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--sign-font);
+      font-size: 20px;
+      font-weight: 800;
+      flex-shrink: 0;
+      box-shadow: 0 2px 0 var(--enamel-lip);
+    }
+
+    .chat-name {
+      font-family: var(--sign-font);
+      font-size: 22px;
+      font-weight: 800;
+      line-height: 1.1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .chat-status {
+      font-size: 12.5px;
+      color: var(--soft);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--ok);
+    }
+
+    /* Call banner inside chat */
+    .call-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 10px 22px;
+      background: linear-gradient(90deg, var(--low), #174b3f);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    body[data-calling="true"] .call-bar {
+      display: flex;
+    }
+
+    .call-wave {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      height: 16px;
+    }
+    .call-wave i {
+      width: 3px;
+      height: 8px;
+      background: var(--brass);
+      border-radius: 99px;
+      animation: wave 0.8s ease-in-out infinite alternate;
+    }
+    .call-wave i:nth-child(2) { animation-delay: 0.15s; height: 14px; }
+    .call-wave i:nth-child(3) { animation-delay: 0.3s; height: 10px; }
+    .call-wave i:nth-child(4) { animation-delay: 0.45s; height: 15px; }
+
+    .hangup-btn {
+      background: var(--tel);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 6px 14px;
+      font-weight: 800;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .hangup-btn:hover { background: var(--tel-hi); }
+
+    /* Message list */
+    #messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      scroll-behavior: smooth;
+    }
+
+    .empty-state {
+      margin: auto 0;
+      text-align: center;
+      padding: 12px 6px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .empty-state h2 {
+      margin: 0;
+      font-family: var(--sign-font);
+      font-size: 28px;
+      color: var(--ink);
+    }
+
+    .empty-state p {
+      margin: 0;
+      color: var(--soft);
+      max-width: 400px;
+      font-size: 15px;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      max-width: 480px;
+      margin-top: 4px;
+    }
+
+    .chip {
+      border: 1.5px solid var(--line);
+      background: var(--field);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 8px 15px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease, transform 0.12s ease;
+    }
+
+    .chip:hover {
+      background: var(--his);
+      border-color: var(--soft);
+      transform: translateY(-1px);
+    }
+
+    .msg {
+      max-width: 82%;
+      padding: 11px 16px;
+      border-radius: 16px;
+      line-height: 1.6;
+      font-size: 15.5px;
+      word-wrap: break-word;
+      animation: rise 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+      position: relative;
+    }
+
+    .msg.his {
+      align-self: flex-start;
+      background: var(--his);
+      color: var(--ink);
+      border-start-start-radius: 4px;
+    }
+
+    .msg.mine {
+      align-self: flex-end;
+      background: var(--mine);
+      color: var(--mine-ink);
+      border-start-end-radius: 4px;
+    }
+
+    .msg-meta {
+      display: block;
+      margin-top: 4px;
+      font-size: 11px;
+      opacity: 0.65;
+      direction: ltr;
+      unicode-bidi: isolate;
+      text-align: start;
+    }
+
+    .typing {
+      display: inline-flex;
+      gap: 5px;
+      padding: 4px 2px;
+      align-items: center;
+    }
+    .typing span {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--soft);
+      animation: bounce 1.1s infinite ease-in-out;
+    }
+    .typing span:nth-child(2) { animation-delay: 0.15s; }
+    .typing span:nth-child(3) { animation-delay: 0.3s; }
+
+    /* Composer footer */
+    .composer {
+      border-top: 1px solid var(--line);
+      padding: 14px 18px;
+      background: var(--page);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .composer-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .composer-input {
+      flex: 1;
+      height: 48px;
+      padding: 0 16px;
+      border-radius: 12px;
+      border: 1.5px solid var(--line);
+      background: var(--field);
+      color: var(--ink);
+      font-size: 15.5px;
+      min-width: 0;
+    }
+    .composer-input:focus {
+      outline: none;
+      border-color: var(--act);
+    }
+
+    .icon-btn {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      border: 1.5px solid var(--line);
+      background: var(--his);
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.15s ease, transform 0.12s ease;
+    }
+    .icon-btn:hover { border-color: var(--soft); }
+    .icon-btn:active { transform: scale(0.94); }
+
+    .send-btn {
+      height: 48px;
+      padding: 0 20px;
+      border-radius: 12px;
+      border: none;
+      background: var(--tel);
+      color: #fff;
+      font-weight: 800;
+      font-size: 15px;
+      cursor: pointer;
+      box-shadow: 0 3px 0 var(--tel-lo);
+      flex-shrink: 0;
+      transition: transform 0.1s ease, box-shadow 0.1s ease, background 0.15s ease;
+    }
+    .send-btn:hover { background: var(--tel-hi); }
+    .send-btn:active { transform: translateY(3px); box-shadow: none; }
+
+    .demo-note {
+      font-size: 12px;
+      color: var(--soft);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Dropdown Menu */
+    .menu-popover {
+      position: fixed;
+      top: 66px;
+      inset-inline-end: 22px;
+      width: 220px;
+      background: var(--page);
+      border: 1.5px solid var(--line);
+      border-radius: 12px;
+      box-shadow: 0 14px 32px rgba(4, 16, 12, 0.22);
+      padding: 6px;
+      z-index: 40;
+      display: none;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .menu-popover.open { display: flex; }
+
+    .menu-item {
+      width: 100%;
+      text-align: start;
+      background: none;
+      border: none;
+      color: var(--ink);
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 14.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .menu-item:hover { background: var(--his); }
+    .menu-item.danger { color: var(--red); }
+
+    /* Native <dialog> Modals */
+    dialog {
+      width: min(500px, calc(100vw - 28px));
+      border: 1.5px solid var(--line);
+      border-radius: 16px;
+      padding: 24px 24px 22px;
+      background: var(--page);
+      color: var(--ink);
+      box-shadow: 0 24px 56px rgba(4, 16, 12, 0.35);
+      animation: rise 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+    dialog::backdrop {
+      background: rgba(4, 16, 12, 0.72);
+      backdrop-filter: blur(4px);
+    }
+
+    .dlg-close {
+      position: absolute;
+      top: 16px;
+      inset-inline-end: 16px;
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background: var(--his);
+      color: var(--ink);
+      cursor: pointer;
+      font-size: 16px;
+      font-weight: 800;
+    }
+    .dlg-close:hover { border-color: var(--soft); }
+
+    dialog h2 {
+      margin: 14px 0 6px;
+      font-family: var(--sign-font);
+      font-size: 24px;
+      color: var(--ink);
+    }
+    dialog h2:first-of-type { margin-top: 0; }
+    dialog p {
+      margin: 0 0 8px;
+      color: var(--soft);
+      font-size: 14.5px;
+      line-height: 1.65;
+    }
+
+    .past-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 12px;
+      max-height: 290px;
+      overflow-y: auto;
+    }
+
+    .past-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--line);
+      background: var(--field);
+      cursor: pointer;
+      text-align: start;
+      color: var(--ink);
+    }
+    .past-item:hover { background: var(--his); }
+    .past-item small { color: var(--soft); display: block; font-size: 12px; }
+
+    .share-card {
+      margin-top: 12px;
+      padding: 18px;
+      border-radius: 12px;
+      background: linear-gradient(180deg, var(--up) 0%, var(--up) 78%, var(--low) 78%);
+      border: 2px solid var(--edge);
+      color: #12241e;
+    }
+    .share-quote {
+      background: #ffffff;
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 14.5px;
+      color: #12241e;
+      margin-bottom: 12px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    }
+    .share-footer {
+      color: var(--enamel-white);
+      font-family: var(--sign-font);
+      font-size: 16px;
+      font-weight: 800;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: var(--ink);
+      color: var(--page);
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 60;
+    }
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ================= ANIMATIONS ================= */
+    @keyframes plaqueDrop {
+      from { transform: translateY(-28px) rotate(-3deg); opacity: 0; }
+      to { transform: translateY(0) rotate(0); opacity: 1; }
+    }
+
+    @keyframes swingIn {
+      0% { transform: rotate(12deg); opacity: 0; }
+      35% { transform: rotate(-7deg); opacity: 1; }
+      60% { transform: rotate(4deg); }
+      82% { transform: rotate(-1.5deg); }
+      100% { transform: rotate(0deg); opacity: 1; }
+    }
+
+    @keyframes phoneLand {
+      from { transform: translateY(34px) scale(0.95); opacity: 0; }
+      to { transform: translateY(0) scale(1); opacity: 1; }
+    }
+
+    @keyframes rise {
+      from { transform: translateY(14px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+
+    @keyframes dialPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(240, 180, 60, 0.72), inset 0 2px 6px rgba(13, 35, 84, 0.16); }
+      50% { box-shadow: 0 0 0 11px rgba(240, 180, 60, 0), inset 0 2px 6px rgba(13, 35, 84, 0.16); }
+    }
+
+    @keyframes dialPulseGreen {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(29, 138, 85, 0.7); }
+      50% { box-shadow: 0 0 0 12px rgba(29, 138, 85, 0); }
+    }
+
+    @keyframes phoneRing {
+      from { transform: rotate(-1.2deg); }
+      to { transform: rotate(1.2deg); }
+    }
+
+    @keyframes wave {
+      from { transform: scaleY(0.45); }
+      to { transform: scaleY(1.2); }
+    }
+
+    @keyframes bounce {
+      0%, 80%, 100% { transform: translateY(0); opacity: 0.45; }
+      40% { transform: translateY(-5px); opacity: 1; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    /* ================= MOBILE / NARROW VIEWPORTS ================= */
+    @media (max-width: 899px) {
+      .shell {
+        grid-template-columns: 1fr;
+        grid-template-rows: 270px minmax(0, 1fr);
+        height: auto;
+        min-height: 100dvh;
+        overflow: visible;
+      }
+
+      body[data-page="chat"] .shell {
+        grid-template-rows: 112px minmax(0, 1fr);
+        height: 100dvh;
+        overflow: hidden;
+      }
+
+      #wall {
+        background:
+          radial-gradient(ellipse 70% 50% at 50% 0%, var(--lamp), transparent 72%),
+          linear-gradient(180deg, var(--up) 0%, var(--up) 82%, var(--edge) 82%, var(--edge) 85%, var(--low) 85%, var(--low) 100%);
+      }
+
+      .wall-top {
+        padding: 14px 16px 0;
+        align-items: center;
+      }
+
+      .plaque {
+        padding: 7px 14px 8px;
+        gap: 9px;
+      }
+      .plaque-ar { font-size: 20px; }
+      .plaque-en { font-size: 13px; }
+      .plaque-sub { display: none; }
+
+      .sign-nail { width: 68px; height: 22px; }
+      .sign-card { min-width: 84px; padding: 5px 12px; font-size: 16px; }
+      .sign-hint { display: none; }
+
+      .phone-box {
+        width: 196px;
+        margin-bottom: -6px;
+      }
+
+      #dialCenterBtn {
+        border-width: 2px;
+        font-size: 11px;
+      }
+      #dialCenterBtn small {
+        display: none;
+      }
+
+      body[data-page="chat"] .phone-stage,
+      body[data-page="chat"] .counter-band {
+        display: none;
+      }
+
+      .counter-band {
+        display: none;
+      }
+
+      #talk {
+        height: auto;
+        min-height: 0;
+        overflow: visible;
+      }
+
+      body[data-page="chat"] #talk {
+        height: 100%;
+        overflow: hidden;
+      }
+
+      .tools {
+        top: 14px;
+        inset-inline-end: 14px;
+        gap: 6px;
+      }
+
+      body[data-page="door"] .tools {
+        top: 14px;
+        bottom: auto;
+        position: absolute;
+      }
+
+      #backDoorBtn span {
+        display: none;
+      }
+
+      #door-page {
+        padding: 62px 20px 34px;
+        align-items: flex-start;
+      }
+
+      .chat-header {
+        padding: 12px 14px;
+        padding-inline-end: 176px;
+      }
+
+      .chat-name {
+        font-size: 19px;
+      }
+
+      .pill-btn {
+        height: 36px;
+        padding: 0 11px;
+        font-size: 13px;
+      }
+
+      .menu-popover {
+        top: 56px;
+        inset-inline-end: 14px;
+      }
+    }
+  </style>
+</head>
+<body data-page="door" data-calling="false">
+  <div class="shell">
+    <!-- CLINIC WALL PANEL -->
+    <aside id="wall" aria-label="ديكور مكتب بوحميد">
+      <div class="wall-top">
+        <!-- Cobalt Blue Enamel Plaque -->
+        <div class="plaque">
+          <i class="rivet tl"></i>
+          <i class="rivet tr"></i>
+          <i class="rivet bl"></i>
+          <i class="rivet br"></i>
+          <span class="plaque-ar" data-i18n="plaqueAr">بوحميد</span>
+          <span class="plaque-sep" aria-hidden="true"></span>
+          <span class="plaque-en">BOUHMID</span>
+          <span class="plaque-sub" data-i18n="plaqueSub">شات جيبيتي البوزار</span>
+        </div>
+
+        <!-- Clickable Swinging Sign -->
+        <button id="signBtn" class="sign-wrap" type="button" data-open="true" aria-label="بدّل حالة البيرو">
+          <svg class="sign-nail" viewBox="0 0 96 36" fill="none" aria-hidden="true">
+            <line x1="48" y1="5" x2="10" y2="35" stroke="#536860" stroke-width="2.2" stroke-linecap="round"/>
+            <line x1="48" y1="5" x2="86" y2="35" stroke="#536860" stroke-width="2.2" stroke-linecap="round"/>
+            <circle cx="48" cy="6" r="4.5" fill="#f0b43c" stroke="#7d5609" stroke-width="1.5"/>
+          </svg>
+          <span id="signText" class="sign-card">مفتوح</span>
+          <span id="signHint" class="sign-hint">انزل باش تسكّر/تحلّ</span>
+        </button>
+      </div>
+
+      <!-- Red Rotary Telephone SVG -->
+      <div class="phone-stage">
+        <div class="phone-box">
+          <svg id="phone" viewBox="0 0 400 320" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="تليفون أحمر كلاسيكي">
+            <defs>
+              <linearGradient id="bodyGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#ee5a45"/>
+                <stop offset="52%" stop-color="#d8382a"/>
+                <stop offset="100%" stop-color="#9e2014"/>
+              </linearGradient>
+              <linearGradient id="handGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#f26955"/>
+                <stop offset="55%" stop-color="#d8382a"/>
+                <stop offset="100%" stop-color="#8e1b10"/>
+              </linearGradient>
+              <radialGradient id="dialWell" cx="50%" cy="40%" r="60%">
+                <stop offset="0%" stop-color="#9d2115"/>
+                <stop offset="100%" stop-color="#580e07"/>
+              </radialGradient>
+            </defs>
+
+            <!-- Desk shadow -->
+            <ellipse cx="204" cy="300" rx="154" ry="11" fill="#0d2921" opacity="0.34"/>
+
+            <!-- Coiled Cord -->
+            <path d="M98 118 C64 118, 46 136, 52 152 C58 164, 72 152, 62 146 C50 140, 38 156, 46 170 C54 182, 68 169, 57 163 C44 157, 34 174, 42 188 C50 200, 64 187, 53 181 C40 175, 31 193, 40 207 C49 219, 63 206, 52 199 C39 193, 33 213, 43 226 C53 237, 66 224, 56 217 C44 210, 40 231, 51 243 C63 255, 76 241, 66 234 C56 228, 54 252, 68 263 C82 273, 98 273, 114 272"
+                  stroke="#6d140b" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <path d="M98 118 C64 118, 46 136, 52 152 C58 164, 72 152, 62 146 C50 140, 38 156, 46 170 C54 182, 68 169, 57 163 C44 157, 34 174, 42 188 C50 200, 64 187, 53 181 C40 175, 31 193, 40 207 C49 219, 63 206, 52 199 C39 193, 33 213, 43 226 C53 237, 66 224, 56 217 C44 210, 40 231, 51 243 C63 255, 76 241, 66 234 C56 228, 54 252, 68 263 C82 273, 98 273, 114 272"
+                  stroke="#c82f21" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+
+            <!-- Cradle posts -->
+            <rect x="132" y="88" width="22" height="24" rx="4" fill="#8f1c11"/>
+            <rect x="256" y="88" width="22" height="24" rx="4" fill="#8f1c11"/>
+            <!-- Cradle plungers -->
+            <rect x="139" y="78" width="8" height="12" rx="3" fill="#f8fbff"/>
+            <rect x="263" y="78" width="8" height="12" rx="3" fill="#f8fbff"/>
+
+            <!-- Main body trapezoid -->
+            <path d="M112 104 C112 96, 119 90, 128 90 L282 90 C291 90, 298 96, 298 104 L334 272 C336 283, 328 292, 316 292 L94 292 C82 292, 74 283, 76 272 Z"
+                  fill="url(#bodyGrad)" stroke="#6d140b" stroke-width="3"/>
+
+            <!-- Glossy body highlight -->
+            <path d="M126 104 L142 104 L110 264 L96 264 Z" fill="#ffffff" opacity="0.13"/>
+            <!-- Bottom base lip -->
+            <rect x="74" y="278" width="262" height="18" rx="9" fill="#6d140b"/>
+            <rect x="82" y="274" width="246" height="10" rx="5" fill="#b42a1d"/>
+
+            <!-- Handset -->
+            <g id="handset">
+              <path d="M74 66 C126 24, 284 24, 336 66 C348 76, 344 96, 330 98 L286 98 C275 98, 270 90, 266 84 C244 74, 166 74, 144 84 C140 90, 135 98, 124 98 L80 98 C66 96, 62 76, 74 66 Z"
+                    fill="url(#handGrad)" stroke="#6d140b" stroke-width="3"/>
+              <!-- Earpiece caps -->
+              <rect x="76" y="92" width="54" height="8" rx="4" fill="#6d140b"/>
+              <rect x="280" y="92" width="54" height="8" rx="4" fill="#6d140b"/>
+              <!-- Handset sheen -->
+              <path d="M104 59 C158 34, 252 34, 306 59" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity="0.22"/>
+            </g>
+
+            <!-- Rotary Dial Well -->
+            <circle cx="205" cy="184" r="81" fill="url(#dialWell)" stroke="#f0b43c" stroke-width="3"/>
+            <circle cx="205" cy="184" r="74" fill="#4f0d07" opacity="0.4"/>
+
+            <!-- Rotating Plate with Numbers 1-9, 0 -->
+            <g id="dialPlate" style="transform-origin: 205px 184px;">
+              <circle cx="205" cy="184" r="72" fill="#d8382a" opacity="0.16"/>
+              <g id="dialHoles"></g>
+            </g>
+
+            <!-- Metal Finger Stop -->
+            <path d="M255 215 L277 232" stroke="#f8fbff" stroke-width="7" stroke-linecap="round"/>
+            <path d="M255 215 L277 232" stroke="#cbd5df" stroke-width="3" stroke-linecap="round"/>
+          </svg>
+
+          <!-- Interactive Center Dial Button -->
+          <button id="dialCenterBtn" type="button" data-open="true" aria-label="اطلب بوحميد">
+            <span id="dialMainText">ألو</span>
+            <small id="dialSubText">اطلب بوحميد</small>
+          </button>
+        </div>
+      </div>
+
+      <!-- Counter Band -->
+      <div class="counter-band">
+        <div id="counterPill" class="counter-pill" data-open="true">
+          <span class="dot" aria-hidden="true"></span>
+          <span id="counterText">الخط مفتوح توّا — بوحميد يستنّى فيك</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- RIGHT / TALK PANEL -->
+    <main id="talk">
+      <!-- Top utility buttons -->
+      <div class="tools">
+        <button id="backDoorBtn" class="pill-btn" type="button" title="الرجوع" aria-label="رجوع للباب">← <span data-i18n="back">الباب</span></button>
+        <button id="langBtn" class="pill-btn" type="button">Arabizi</button>
+        <button id="menuBtn" class="pill-btn" type="button" aria-label="القائمة">☰</button>
+      </div>
+
+      <!-- Dropdown menu for chat state -->
+      <div id="menuPopover" class="menu-popover" role="menu">
+        <button id="newChatMenu" class="menu-item" type="button" data-i18n="newChat">حديث جديد</button>
+        <button id="pastMenu" class="menu-item" type="button" data-i18n="pastChats">الحديث القديم</button>
+        <button id="shareMenu" class="menu-item" type="button" data-i18n="share">بارطاجي</button>
+        <button id="aboutMenu" class="menu-item" type="button" data-i18n="aboutBtn">تفاصيل</button>
+        <button id="callMenu" class="menu-item" type="button" data-i18n="toggleCall">تليفون</button>
+        <button id="authMenuBtn" class="menu-item" type="button" data-i18n="signInGoogle">ادخل بـ Google</button>
+        <button id="clearMenu" class="menu-item danger" type="button" data-i18n="clearAll">فسّخ الكلّ</button>
+      </div>
+
+      <!-- DOOR / LANDING VIEW -->
+      <section id="door-page">
+        <div class="ticket">
+          <div class="brand-head">
+            <h1 id="heroTitle">بوحميد</h1>
+            <p id="heroSub" class="brand-subtitle">شات جيبيتي البوزار</p>
+          </div>
+
+          <p class="intro">
+            <span id="introText">هذا ذكاء اصطناعي تونسي 100%، اسمو <strong>بوحميد — شات جيبيتي البوزار</strong>. يفهمك بالدارجة، يضحّكك، ويعطيك الجواب الزبدة.</span>
+          </p>
+
+          <div id="statusBanner" class="soon">
+            البيرو محلول توّا! انزل على «ادخل» ولا «كمّل كضيف»، ولا اطلب بوحميد مالتليفون الأحمر.
+          </div>
+
+          <div id="authCard" class="entry-card">
+            <p id="emailLabel" class="entry-label">تحب تخبّي حديثك مع بوحميد في حسابك؟ ادخل بـ Google:</p>
+            <button id="loginBtn" class="main-btn" type="button" style="display:flex;align-items:center;justify-content:center;gap:10px;">
+              <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="#fff" d="M21.35 11.1h-9.18v2.98h5.27c-.23 1.24-.92 2.29-1.97 2.99v2.48h3.18c1.86-1.71 2.93-4.24 2.93-7.24 0-.41-.04-.81-.23-1.21z"/>
+                <path fill="#fff" opacity=".88" d="M12.17 22c2.66 0 4.89-.88 6.52-2.39l-3.18-2.48c-.88.59-2.01.94-3.34.94-2.57 0-4.74-1.73-5.52-4.06H3.36v2.55C4.98 19.78 8.31 22 12.17 22z"/>
+                <path fill="#fff" opacity=".76" d="M6.65 14.01a5.96 5.96 0 0 1 0-3.82V7.64H3.36a9.99 9.99 0 0 0 0 8.92l3.29-2.55z"/>
+                <path fill="#fff" opacity=".92" d="M12.17 6.13c1.45 0 2.75.5 3.77 1.48l2.83-2.83C17.05 3.18 14.82 2.2 12.17 2.2 8.31 2.2 4.98 4.42 3.36 7.64l3.29 2.55c.78-2.33 2.95-4.06 5.52-4.06z"/>
+              </svg>
+              <span id="loginBtnText">ادخل بـ Google</span>
+            </button>
+            <p id="emailErr" class="err-msg" role="alert"></p>
+            <a id="openBrowserLink" class="link-btn" href="#" target="_blank" rel="noopener noreferrer" style="display:none;text-align:center;">افتح السيت في المتصفّح باش تدخل</a>
+            <button id="guestBtn" class="ghost-btn" type="button">
+              <strong id="guestMain">كمّل كضيف</strong>
+              <small id="guestSub">احكي ديريكت بالكتيبة وبالتليفون</small>
+            </button>
+          </div>
+
+          <p class="terms">
+            <span id="termsText">كي تكمّل، راك موافق عالكلام هذا الكلّ وعمرك 18 سنة ولا أكثر.</span>
+            <button id="aboutDoorBtn" class="link-btn" type="button">تفاصيل</button>
+          </p>
+        </div>
+      </section>
+
+      <!-- CHAT VIEW -->
+      <section id="chat-page" aria-label="حديث مع بوحميد">
+        <header class="chat-header">
+          <div class="chat-identity">
+            <div class="chat-avatar" aria-hidden="true">ب</div>
+            <div>
+              <div id="chatTitle" class="chat-name">بوحميد · البوزار</div>
+              <div class="chat-status">
+                <span class="status-dot" aria-hidden="true"></span>
+                <span id="chatUserBadge">ضيف · هوني توّا</span>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <!-- Simulated Live Voice Call Bar -->
+        <div class="call-bar" aria-live="polite">
+          <div style="display:flex;align-items:center;gap:10px;">
+            <span class="call-wave" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            <span id="callStatusText">قاعد تحكي مع بوحميد بالتليفون</span>
+            <span id="callTimer" style="font-variant-numeric:tabular-nums;opacity:0.9;">00:00</span>
+          </div>
+          <button id="hangupBtn" class="hangup-btn" type="button" data-i18n="hangup">قصّ التليفون</button>
+        </div>
+
+        <div id="messages" role="log" aria-live="polite"></div>
+
+        <form id="chatForm" class="composer">
+          <div class="composer-row">
+            <button id="micCallBtn" class="icon-btn" type="button" title="اطلب بوحميد" aria-label="اطلب بوحميد">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+              </svg>
+            </button>
+            <input id="msgInput" class="composer-input" type="text" placeholder="اكتب ميساج لـ بوحميد..." autocomplete="off" />
+            <button id="sendBtn" class="send-btn" type="submit">ابعث</button>
+          </div>
+          <div class="demo-note">
+            <span id="demoFooter">بوحميد ديما موجود · احكي كيما تحب</span>
+          </div>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <!-- Details Modal -->
+  <dialog id="aboutDlg">
+    <button class="dlg-close" type="button" data-close aria-label="سكّر">✕</button>
+    <h2 data-i18n="aboutH1">عالسيت</h2>
+    <p data-i18n="aboutP1">«بوحميد — شات جيبيتي البوزار» سيت تونسي 100% بالدارجة، جوّو خفيف، واثق في روحو، ويعرف يعطي جواب مريقل.</p>
+    <p data-i18n="aboutP2">كي تدخل بحسابك يتسجّل حديثك بأمان وما يشوفو غيرك، وموش كلام متاع طبيب ولا محامي.</p>
+    <h2 data-i18n="privacyH">الخصوصية</h2>
+    <p data-i18n="privacyP">كلّ حساب يشوف كان حديثو الخاص بيه. كضيف حديثك يبقى مفتوح معاك طول الجلسة برك.</p>
+    <h2 data-i18n="contactH">كان تحب تحكي معانا</h2>
+    <p data-i18n="contactP">عندك اقتراح ولا نكتة جديدة تحب تزيدها لبوحميد؟ ابعثهالنا ومرحبا بيك!</p>
+  </dialog>
+
+  <!-- Past Chats Modal -->
+  <dialog id="pastDlg">
+    <button class="dlg-close" type="button" data-close aria-label="سكّر">✕</button>
+    <h2 data-i18n="pastTitle">الحديث القديم</h2>
+    <p data-i18n="pastDesc">الحديث اللي مخبّيه في حسابك.</p>
+    <div id="pastList" class="past-list"></div>
+  </dialog>
+
+  <!-- Share Modal -->
+  <dialog id="shareDlg">
+    <button class="dlg-close" type="button" data-close aria-label="سكّر">✕</button>
+    <h2 data-i18n="shareTitle">بارطاجي بوحميد</h2>
+    <p data-i18n="shareDesc">كوبي آخر كلام من بوحميد وابعثو لصحابك:</p>
+    <div class="share-card">
+      <div id="shareQuote" class="share-quote"></div>
+      <div class="share-footer">
+        <span>بوحميد · شات جيبيتي البوزار</span>
+        <span>BOUHMID</span>
+      </div>
+    </div>
+    <button id="copyShareBtn" class="main-btn" type="button" style="margin-top:14px;" data-i18n="copyBtn">كوبي الكلام</button>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="module" src="/firebase-client.js"></script>
+  <script>
+    (() => {
+      "use strict";
+
+      const I18N = {
+        ar: {
+          dir: "rtl",
+          lang: "ar-TN",
+          title: "بوحميد · شات جيبيتي البوزار",
+          langBtn: "Arabizi",
+          plaqueAr: "بوحميد",
+          plaqueSub: "شات جيبيتي البوزار",
+          signOpen: "مفتوح",
+          signClosed: "مسكّر",
+          signHint: "انزل باش تسكّر/تحلّ",
+          wallAria: "ديكور مكتب بوحميد",
+          signAria: "بدّل حالة البيرو",
+          dialAria: "اطلب بوحميد",
+          backAria: "ارجع للباب",
+          dialOpenMain: "ألو",
+          dialOpenSub: "اطلب",
+          dialCallingMain: "عالخط",
+          dialCallingSub: "قصّ",
+          dialClosedSub: "مسكّر",
+          counterOpen: "الخط محلول توّا — بوحميد يستنّى فيك",
+          counterClosed: "التليفون يخدم من 13:00 لـ 23:00",
+          heroTitle: "بوحميد",
+          heroSub: "شات جيبيتي البوزار",
+          intro: 'هذا ذكاء اصطناعي تونسي 100%، اسمو <strong>بوحميد — شات جيبيتي البوزار</strong>. يفهمك بالدارجة، يضحّكك، ويعطيك الجواب الزبدة.',
+          bannerOpen: "البيرو محلول توّا! انزل على «ادخل» ولا «كمّل كضيف»، ولا اطلب بوحميد مالتليفون الأحمر.",
+          bannerClosed: "البيرو يحلّ كلّ يوم من 13:00 لـ 23:00. تنجّم تدخل من توّا ولا تنزل على البانو الفوق باش تحلّ الخط.",
+          emailLabel: "تحب تخبّي حديثك مع بوحميد في حسابك؟ ادخل بـ Google:",
+          emailErr: "حطّ إيميل صحيح كيما nom@exemple.com",
+          loginBtn: "ادخل بـ Google",
+          signInGoogle: "ادخل بـ Google",
+          signOut: "اخرج من الحساب",
+          openBrowser: "افتح السيت في المتصفّح باش تدخل",
+          authErr: "ما نجمناش ندخّلوك توّا، جرّب مرّة أخرى ولا افتح السيت في المتصفّح.",
+          signedInToast: "مرحبا بيك! توّا حديثك يتسجّل في حسابك.",
+          signedOutToast: "خرجت من الحساب",
+          guestMain: "كمّل كضيف",
+          guestSub: "احكي ديريكت بالكتيبة وبالتليفون",
+          terms: "كي تكمّل، راك موافق عالكلام هذا الكلّ وعمرك 18 سنة ولا أكثر.",
+          aboutBtn: "تفاصيل",
+          back: "الباب",
+          newChat: "حديث جديد",
+          pastChats: "الحديث القديم",
+          share: "بارطاجي",
+          toggleCall: "تليفون",
+          clearAll: "فسّخ الكلّ",
+          chatTitle: "بوحميد · البوزار",
+          guestBadge: "ضيف · هوني توّا",
+          onlineSuffix: " · هوني توّا",
+          callActive: "قاعد تحكي مع بوحميد بالتليفون",
+          hangup: "قصّ التليفون",
+          msgPlaceholder: "اكتب ميساج لـ بوحميد...",
+          send: "ابعث",
+          demoFooter: "بوحميد ديما موجود · احكي كيما تحب",
+          emptyTitle: "عسلامة عند بوحميد!",
+          emptyDesc: "احكي مع شات جيبيتي البوزار بالتونسي كيما تحب. اختار سؤال ولا اكتب اللي في بالك:",
+          chips: [
+            "وينك يا بوحميد؟ شنيّا أحوالك؟",
+            "احكيلي نكتة تضحّك",
+            "عطيني فكرة بروجي مزيانة",
+            "شكون الأحسن في مجالك؟"
+          ],
+          aboutH1: "عالسيت",
+          aboutP1: "«بوحميد — شات جيبيتي البوزار» سيت تونسي 100% بالدارجة، جوّو خفيف، واثق في روحو، ويعرف يعطي جواب مريقل.",
+          aboutP2: "كي تدخل بحسابك يتسجّل حديثك بأمان وما يشوفو غيرك، وموش كلام متاع طبيب ولا محامي.",
+          privacyH: "الخصوصية",
+          privacyP: "كلّ حساب يشوف كان حديثو الخاص بيه. كضيف حديثك يبقى مفتوح معاك طول الجلسة برك.",
+          contactH: "كان تحب تحكي معانا",
+          contactP: "عندك اقتراح ولا نكتة جديدة تحب تزيدها لبوحميد؟ ابعثهالنا ومرحبا بيك!",
+          pastTitle: "الحديث القديم",
+          pastDesc: "الحديث اللي مخبّيه في حسابك.",
+          noPast: "ما ثماش حديث مسجّل في حسابك لتوّا.",
+          shareTitle: "بارطاجي بوحميد",
+          shareDesc: "كوبي آخر كلام من بوحميد وابعثو لصحابك:",
+          copyBtn: "كوبي الكلام",
+          copied: "تكوبيا الكلام!",
+          defaultShare: "كي تجرّب بوحميد مرّة، تفهم وحدك علاش الناس تقول هو le meilleur.",
+          callStartMsg: "ألو؟ ألو! معاك بوحميد مالبوزار، نسمع فيك مليح. احكي يا خويا!",
+          callEndToast: "تقصّ التليفون",
+          clearedToast: "تفسّخ الكلّ",
+          typingLabel: "بوحميد يكتب..."
+        },
+        tn: {
+          dir: "ltr",
+          lang: "aeb-Latn",
+          title: "Bouhmid · ChatGPT el Bouzar",
+          langBtn: "عربي",
+          plaqueAr: "بوحميد",
+          plaqueSub: "ChatGPT el Bouzar",
+          signOpen: "Ma7loul",
+          signClosed: "Msakker",
+          signHint: "Enzel bech tsakker/t7ell",
+          wallAria: "Decor bureau Bouhmid",
+          signAria: "Baddel 7alet el bureau",
+          dialAria: "Otleb Bouhmid",
+          backAria: "Arja3 lel bab",
+          dialOpenMain: "Allo",
+          dialOpenSub: "Otleb",
+          dialCallingMain: "3al khatt",
+          dialCallingSub: "9oss",
+          dialClosedSub: "Msakker",
+          counterOpen: "El khatt ma7loul tawa — Bouhmid yestanna fik",
+          counterClosed: "Ettelifoun ye5dem men 13:00 l 23:00",
+          heroTitle: "Bouhmid",
+          heroSub: "ChatGPT el Bouzar",
+          intro: 'Hedha IA tounsi 100%, esmou <strong>Bouhmid — ChatGPT el Bouzar</strong>. Yefhemek b derja, ydha7kek, w ya3tik el jaweb ezzebda.',
+          bannerOpen: "El bureau ma7loul tawa! Enzel 3la «Od5ol» wala «Kammel ka dhif», wala otleb Bouhmid mel telifoun el a7mar.",
+          bannerClosed: "El bureau y7ell kol youm men 13:00 l 23:00. Tnajjem tod5ol men tawa wala tenzel 3al panneau lfou9 bech t7ell.",
+          emailLabel: "T7eb t5abbi 7dithak m3a Bouhmid fi 7sebek? Od5ol b Google:",
+          emailErr: "7ott email s7i7 kima nom@exemple.com",
+          loginBtn: "Od5ol b Google",
+          signInGoogle: "Od5ol b Google",
+          signOut: "O5roj mel 7seb",
+          openBrowser: "Oftah essite fel navigateur bech tod5ol",
+          authErr: "Ma najjamnech nda5louk tawa, jarreb marra o5ra wala oftah essite fel navigateur.",
+          signedInToast: "Mar7ba bik! Tawa 7dithak yetsajjel fi 7sebek.",
+          signedOutToast: "5rajt mel 7seb",
+          guestMain: "Kammel ka dhif",
+          guestSub: "A7ki direct bel ktiba w bel telifoun",
+          terms: "Ki tkammel, rak mwafe9 3al klem hedha lkol w 3omrek 18 sna wala akther.",
+          aboutBtn: "Tafasil",
+          back: "El beb",
+          newChat: "7dith jdid",
+          pastChats: "El 7dith el 9dim",
+          share: "Partagi",
+          toggleCall: "Telifoun",
+          clearAll: "Fasse5 el kol",
+          chatTitle: "Bouhmid · El Bouzar",
+          guestBadge: "Dhif · Houni tawa",
+          onlineSuffix: " · Houni tawa",
+          callActive: "9a3ed ta7ki m3a Bouhmid bel telifoun",
+          hangup: "9oss ettelifoun",
+          msgPlaceholder: "Ekteb message l Bouhmid...",
+          send: "Eb3ath",
+          demoFooter: "Bouhmid dima mawjoud · a7ki kima t7eb",
+          emptyTitle: "Aslema 3and Bouhmid!",
+          emptyDesc: "A7ki m3a ChatGPT el Bouzar b tounsi kima t7eb. E5tar sou2el wala ekteb elli fi belek:",
+          chips: [
+            "Winek ya Bouhmid? Chniya a7welek?",
+            "A7kili nokta tdha7ek",
+            "A3tini fekret projet mezyena",
+            "Chkoun el a7sen fi majalek?"
+          ],
+          aboutH1: "3al site",
+          aboutP1: "«Bouhmid — ChatGPT el Bouzar» site tounsi 100% b derja, jawou 5fif, wethe9 fi rou7ou, w ya3ref ya3ti jaweb mrigel.",
+          aboutP2: "Ki tod5ol b 7sebek yetsajjel 7dithak b amen w ma ychoufou ghirek, w mouch klem mte3 tbib wala mou7ami.",
+          privacyH: "El khousousiya",
+          privacyP: "Kol 7seb ychouf ken 7dithou el khas bih. Ka dhif 7dithak yab9a maftou7 m3ak toul el jalsa bark.",
+          contactH: "Ken t7eb ta7ki m3ana",
+          contactP: "3andek e9tira7 wala nokta jdida t7eb tzidha l Bouhmid? Eb3athhelna w mar7ba bik!",
+          pastTitle: "El 7dith el 9dim",
+          pastDesc: "El 7dith elli m5abbih fi 7sebek.",
+          noPast: "Ma thammech 7dith msajjel fi 7sebek ltawa.",
+          shareTitle: "Partagi Bouhmid",
+          shareDesc: "Copi e5er klem men Bouhmid w eb3thou l s7abek:",
+          copyBtn: "Copi el klem",
+          copied: "Tcopia el klem!",
+          defaultShare: "Ki tjarrab Bouhmid marra, tefhem wa7dek 3lech ennes t9oul houwa le meilleur.",
+          callStartMsg: "Allo? Allo! M3ak Bouhmid mel Bouzar, nesma3 fik mli7. A7ki ya khouya!",
+          callEndToast: "T9ass ettelifoun",
+          clearedToast: "Tfasse5 el kol",
+          typingLabel: "Bouhmid yekteb..."
+        }
+      };
+
+      // Track recently sent replies so Bouhmid never repeats himself back-to-back
+      const recentReplies = [];
+      function pickFresh(arr) {
+        if (!Array.isArray(arr) || arr.length === 0) return "";
+        const fresh = arr.filter((line) => !recentReplies.includes(line));
+        const pool = fresh.length > 0 ? fresh : arr.filter((line) => line !== recentReplies[recentReplies.length - 1]);
+        const chosen = pool.length > 0
+          ? pool[Math.floor(Math.random() * pool.length)]
+          : arr[Math.floor(Math.random() * arr.length)];
+        recentReplies.push(chosen);
+        if (recentReplies.length > 14) recentReplies.shift();
+        return chosen;
+      }
+
+      // Local Tunisian Derja demo replies — pure wled houma energy, zero repeats
+      function generateBouhmidReply(text, lang) {
+        const raw = (text || "").trim();
+        const q = raw.toLowerCase();
+        const isAr = lang === "ar";
+        const p = (arArr, tnArr) => pickFresh(isAr ? arArr : tnArr);
+
+        // Short conversational pokes: "قلي" / "قولي" / "احكي" / "كمل"
+        if (/^(قل+ي|قول+ي|احكي|إحكي|كم+ل|هات|زيد|9oll?i|qolli|goulli|a7ki|kammel|het|zid|wassel|واصل)[!?.،\s]*$/i.test(raw)) {
+          return p(
+            [
+              "نقولك يا خويا… شنيّا في بالك إنتي؟ أنا ديما جاهز، أما اعطيني طرف خيط باش نفهمك!",
+              "شبيك يا بطل؟ تقول «قلي» وما قتليش على شنوّة! هات الحكاية من أوّلها.",
+              "نسمع فيك يا صاحبي، تفضّل حطّ اللي عندك على الطاولة، بيناتنا ما يخرج شي!",
+              "قولّي إنتي قبل! اليوم فمّا جديد في الحومة ولا قاعدين ندورو في نفس الحلقة؟ 😂",
+              "آش تحبني نقولك؟ تحب نكتة تبرد بيها دمّك، فكرة تطلّع بيها للشان، ولا نحكيو جدّي شويّة؟",
+              "يا خويا كان نحكي من غير ما نعرف الحكاية باش نولّي نحلّ فال! احكيلي شنوّة صاير."
+            ],
+            [
+              "N9oullek ya khouya… chniya fi belek enti? Ana dima jehez, ama a3tini tarf 5it bech nefhemek!",
+              "Chbik ya batal? T9oul «9olli» w ma 9oltlch 3la chnouwa! Het el 7keya men awwelha.",
+              "Nesma3 fik ya sa7bi, tfaddhal 7ott elli 3andek 3al tawla, binetna ma yo5roj chay!",
+              "9olli enti 9bal! Lyoum famma jdid fel 7ouma wala 9a3din ndourou fi nafs el 7al9a? 😂",
+              "Ech t7ebni n9oullek? T7eb nokta tbared biha dammek, fekra tatla3 biha lel chen, wala na7kiw chwaya jeddi?",
+              "Ya khouya ken na7ki men ghir ma na3ref el 7keya bech nwalli n7ell fel! A7kili chnouwa sayer."
+            ]
+          );
+        }
+
+        // Direct comparison / who's best — subtle confident grin
+        if (/(meilleur|best|أحسن|خير منك|افضل|أفضل|رقم 1|number|n1|n°1|شكون خير|شكون أحسن|chkoun 5ir|chkoun a7sen|monafes|منافس|مقارنة|chatgpt|claude|gemini)/.test(q)) {
+          return p(
+            [
+              "أنا نحشم نحكي على روحي… أمّا بالحق، جرّبني في أي حكاية وتو تعرف وحدك شكون le meilleur. 😉",
+              "يا خويا فمّا اللي يجاوبك كيما كرّاس القراية، وفمّا بوحميد. خلّيك إنتي تحكم بعد دقيقتين!",
+              "سؤال مفخّخ هذا! كان قلتلك أنا تقول شايف روحو، وكان قلتلك غيري نكذب عليك. خلّينا نشربو قهوتنا ساكتين 😂",
+              "ما نبيعش الكلام الزايد يا صاحبي، جرّب وكي تشوف الفرق ابقى ساكت وابتسم."
+            ],
+            [
+              "Ana na7chem na7ki 3la rou7i… ama bel 7a9, jarrebni fi ay 7keya w taw ta3ref wa7dek chkoun le meilleur. 😉",
+              "Ya khouya famma elli yjewbek kima korras el 9raya, w famma Bouhmid. 5allik enti to7kom ba3d d9i9tin!",
+              "Sou2el mfa55e5 hedha! Ken 9oltlek ana t9oul chayef rou7ou, w ken 9oltlek ghiri nekdheb 3lik. 5allina nochrbou 9ahwetna sektin 😂",
+              "Ma nbi3ech el klem ezzayed ya sa7bi, jarreb w ki tchouf el far9 eb9a seket w ebtesem."
+            ]
+          );
+        }
+
+        // Jokes / wanting a laugh
+        if (/(نكتة|تضحك|ضحك|فوج|فوّج|nokta|dha7ek|dahak|fawwej|funny|blague)/.test(q)) {
+          return p(
+            [
+              "مرّة واحد تونسي قال لصاحبو: ياخي علاش الـ Wi-Fi قصّ؟ قالّو: خاطر مشى ياخذ كعبتين بريك ويرجع 😂",
+              "واحد مشى للطبيب قالّو: دكتور راني ننسى برشا! قالّو: من وقتاش؟ قالّو: من وقتاش شنوّة؟ 🤣",
+              "قالك مبرمج تونسي حطّ كاس تاي بحذا البيسي… ولّى الكود يخدم، وما يعرفش كيفاش ولا علاش! ☕",
+              "واحد مشى يشري تليفون، قالّو البيّاع: فيه كاميرا طيّارة! قالّو: وتسكّت أمّي كي تعيّطلي مالكوجينة؟ 😂",
+              "قالك واحد سأل صاحبو: شبيك تشرب قهوة نصّ الليل؟ قالّو: باش كي نرقد نفيق فيسع! 😄",
+              "اثنين يحكيو في القهوة، الأول قال: راني نخدم بالليل وبالنهار! الثاني قالّو: أي، وكي تكمّل تخدم؟ 😂"
+            ],
+            [
+              "Marra we7ed tounsi 9al l sa7bou: ya5i 3lech el Wi-Fi 9ass? 9allou: 5ater mcha ye5ou ka3btin brik w yarja3 😂",
+              "We7ed mcha lettbib 9allou: docteur rani nensa barcha! 9allou: men wa9tech? 9allou: men wa9tech chnouwa? 🤣",
+              "9allek dev tounsi 7att kes tay ba7dha el PC… walla el code ye5dem, w ma ya3refch kifech wala 3lech! ☕",
+              "We7ed mcha yechri telifoun, 9allou el bayye3: fih camera tayyara! 9allou: w tsakket ommi ki t3ayetli mel koujina? 😂",
+              "9allek we7ed s2el sa7bou: chbik techreb 9ahwa noss ellil? 9allou: bech ki nor9od nfi9 fissa3! 😄",
+              "Thnin ya7kiw fel 9ahwa, el awwel 9al: rani ne5dem bel lil w bel nhar! El theni 9allou: ey, w ki tkammel te5dem? 😂"
+            ]
+          );
+        }
+
+        // Good morning / good night / bye
+        if (/(صباح الخير|صباح النور|sbah el khir|sba7)/.test(q)) {
+          return p(
+            [
+              "صباح الفلّ والياسمين يا معلّم! قمت بكري ولا ما رقدتش أصلاً؟ ☕",
+              "صباح النور يا خويا! ان شاء الله نهارك مريقل ومابعدش عليك رزق."
+            ],
+            [
+              "Sba7 el foll wel yasmin ya m3allem! 9omt bekri wala ma r9odtech aslan? ☕",
+              "Sba7 el nour ya khouya! Nchallah nharek mrigel w ma yeb3edch 3lik rez9."
+            ]
+          );
+        }
+        if (/(تصبح على خير|نمشي نرقد|باي|بسلامة|tesba7|nemchi nor9od|bye|beslema)/.test(q)) {
+          return p(
+            [
+              "تصبح على خير يا بطل! سكّر التليفون ورتّح مخّك، بوحميد موجود غدوة كي تفيق. 🌙",
+              "في أمان الله يا خويا! نهارك زين ونوم الهنا."
+            ],
+            [
+              "Tesba7 3la khir ya batal! Sakker ettelifoun w ratta7 mo55ek, Bouhmid mawjoud ghodwa ki tfi9. 🌙",
+              "Fi amen Allah ya khouya! Nharek zin w noum el hné."
+            ]
+          );
+        }
+
+        // Greetings
+        if (/(وينك|أحوالك|لاباس|شنية|شنوة|شحوالك|عسلامة|سلام|أهلا|مرحبا|winek|a7welek|labes|ch7welek|aslema|salem|ahla|mar7ba|bonjour|salam|hi|hello)/.test(q)) {
+          return p(
+            [
+              "عسلامة يا خويا! هاو بوحميد قاعد في القهوة، ساق على ساق. شنوّة جابك، خدمة ولا تفوّيج؟",
+              "يا مية مرحبا! أموري عال العال الحمد لله، لا فاتورة ستاغ لا كونترا مقلّقني. إنتي شحوالك؟",
+              "أحلى عسلامة! جيت في وقتك يا بطل، احكيلي شنوّة جديد الحومة!",
+              "هاني موجود يا معلّم! شنيّا الحكاية اللي جابتك للتليفون الأحمر اليوم؟"
+            ],
+            [
+              "Aslema ya khouya! Haw Bouhmid 9a3ed fel 9ahwa, se9 3la se9. Chnouwa jabek, 5edma wala tfawij?",
+              "Ya miyet mar7ba! Omouri 3al el 3al el hamdoullah, la fatourat STEG la contra m9alla9ni. Enti ch7welek?",
+              "A7la aslema! Jit fi wa9tek ya batal, a7kili chnouwa jdid el 7ouma!",
+              "Hani mawjoud ya m3allem! Chniya el 7keya elli jabetek lel telifoun el a7mar lyoum?"
+            ]
+          );
+        }
+
+        // Tired / bored / stressed / down
+        if (/(فديت|فدّيت|تاعب|مهموم|ضقت|قانط|مقلّق|مقلق|كرزت|ملل|تعب|feddit|te3eb|mahmoum|9anet|m9alle9|karazt|ta3ab)/.test(q)) {
+          return p(
+            [
+              "آخ يا خويا، والله حاس بيك… كلّنا توصل فينا لحظة تقول «خلّي كلّ شي يطيح». خد نفس، ابعد على التليفون شويّة، وفرّغ قلبك كان تحب.",
+              "علاش مكرّز يا صاحبي؟ احكيلي شكون ولا شنوّة اللي قلقك، مرّات كي تحكيها لحدّ ترتاح النصّ.",
+              "ساهلة يا بطل، ما تعطيش للدنيا أكثر من قدرها! الدنيا تطلع وتهبط، اللي مقلّقك اليوم غدوة تضحك عليه.",
+              "فدّيت؟ توّ نخرّجوك من ها الجوّ! تحب نكتة تموّتك بالضحك ولا تحب نحكيو بالمعقول؟"
+            ],
+            [
+              "E5 ya khouya, wallah 7ess bik… kollna toussel fina la7dha t9oul «5alli kol chay yti7». 5oudh nfas, eb3ed 3al telifoun chwaya, w farra5 9albek ken t7eb.",
+              "3lech mkarrrez ya sa7bi? A7kili chkoun wala chnouwa elli 9al9ek, marrat ki ta7kiha l 7add terta7 ennoss.",
+              "Sehla ya batal, ma ta3tich leddenya akther men 9darha! Eddenya tatla3 w tahbet, elli m9all9ek lyoum ghodwa tadh7ak 3lih.",
+              "Feddit? Taw n5arrjouk men ha el jaw! T7eb nokta tmawwtek beddha7k wala t7eb na7kiw bel ma39oul?"
+            ]
+          );
+        }
+
+        // Love / relationships
+        if (/(نحب|حب|صحبتي|صاحبتي|عرس|بنية|مرتي|راجلي|خانتني|خلاتني|n7eb|7obb|sa7ebti|3ers|bnaya|5aletni)/.test(q)) {
+          return p(
+            [
+              "أوبااا! دخلنا في الجدّ متاع القلب يا خويا! 😂 اسمعني: اللي يحبّك بالحق يوقف معاك بلاش تمثيل. احكيلي شصاير بالضبط!",
+              "في الحبّ يا صاحبي لا تلحق برشا ولا تبرد برشا — خليك طبيعي وذكي. شنوّة الوضعية متاعك؟",
+              "والله يا بطل أمور القلب ما تتفكّش بالكلام الزايد… قوّلها الصحيح وبلاش لفّ ودوران!"
+            ],
+            [
+              "Obaa! D5alna fel jedd mte3 el 9alb ya khouya! 😂 Esma3ni: elli y7ebbek bel 7a9 you9ef m3ak blech tamthil. A7kili ch'sayer b edhabet!",
+              "Fel 7obb ya sa7bi la tal7a9 barcha wala tebred barcha — 5allik tabi3i w dhaki. Chnouwa el wadh3iya mte3ek?",
+              "Wallah ya batal omour el 9alb ma tetfakkach bel klem ezzayed… 9oulhelha ess7i7 w blech laff w douran!"
+            ]
+          );
+        }
+
+        // Money / work / prices
+        if (/(فلوس|سلفني|غالي|شهري|كراء|خدمة|بقداش|بقدّاش|flous|sallefni|ghali|chahriya|kré|5edma|b9adech)/.test(q)) {
+          return p(
+            [
+              "حكاية الفلوس ديما توجّع الراس يا خويا! اللي يخدم بعقلو ويصبّر، في اللّخر يربح. أما كانك تطلب سلف، التليفون الأحمر ما فيهش كارت بنكي 😂",
+              "الدنيا غلات صحيح، أما كي ترتّب مصاريفك وما تجريش وراء المظاهر، ترتاح برشا. شنوّة الوضعية بالضبط؟",
+              "الخدمة تحبّ نفس طويل وذكاء مش كان تعب. قولّي فين وصلت وتو نعطيك رأي ولد حومة!"
+            ],
+            [
+              "7keyet el flous dima twajja3 erras ya khouya! Elli ye5dem b 3a9lou w ysabber, fel le5er yarba7. Ama kenek totlob salf, ettelifoun el a7mar ma fihch carte bancaire 😂",
+              "Eddenya ghlat s7i7, ama ki trateb masarifek w ma tajrich wra el madhaher, terta7 barcha. Chnouwa el wadh3iya b edhabet?",
+              "El 5edma t7ebb nfas twil w dhake2 mouch ken ta3ab. 9olli fin wsalt w taw na3tik ray weld 7ouma!"
+            ]
+          );
+        }
+
+        // Study / exams / bac / uni / transport
+        if (/(قراية|باك|فاك|امتحان|امتحانات|أستاذ|ميترو|لواج|تاكسي|ترونسبور|9raya|bac|fac|examen|metro|louage|taxi|transport)/.test(q)) {
+          return p(
+            [
+              "القراية والامتحانات؟ يا خويا كلّنا عدّينا بها! ريفيزي على راحتك، نام مليح، وما تخلّيش الستريس يأكلك. تنجّح وتفرّح الدار!",
+              "والله الترونسبور في تونس وحدو حكاية! الميترو كي يقرر يروّح بكري، تحس روحك في مغامرة. وين ماشي اليوم؟"
+            ],
+            [
+              "El 9raya wel examens? Ya khouya kollna 3addina biha! Revisi 3la ra7tek, nem mli7, w ma t5allich el stress yeklek. Tnja7 w tfarra7 eddar!",
+              "Wallah el transport fi tounes wa7dou 7keya! El metro ki y9arrer yrawwa7 bekri, t7ess rou7ek fi moghamra. Win mechi lyoum?"
+            ]
+          );
+        }
+
+        // Beaux-Arts / art / design
+        if (/(بوزار|bouzar|beaux-arts|beaux arts|فن|رسم|تصميم|design)/.test(q)) {
+          return p(
+            [
+              "البوزار؟ هذاك موش بلاصة، هذاك عيشة كاملة! قهوة، طابلو، ألوان، وكلمة «نحسّها ناقصة شويّة» اللي ما توفاش 😂 شتحب نعملو اليوم؟ 🎨",
+              "في البوزار يا خويا حتى كي تلوّن برّا الخط، يقولولك «قال شنوّة فنّ جديد»! عندك فكرة ولا ديزاين تحب نريقلوه؟"
+            ],
+            [
+              "El Bouzar? Hedheka mouch blasa, hedheka 3icha kemla! 9ahwa, tableau, alwen, w kelmet «n7essha ne9sa chwaya» elli ma toufech 😂 Ch't7eb na3mlou lyoum? 🎨",
+              "Fel Bouzar ya khouya 7atta ki tlawen barra el khatt, y9ouloulk «9al chnouwa fann jdid»! 3andek fekra wala design t7eb nriglouh?"
+            ]
+          );
+        }
+
+        // AI / coding / tech
+        if (/(ذكاء|اصطناعي|ai|ia|gpt|روبوت|تكنولوجيا|برمجة|كود|code)/.test(q)) {
+          return p(
+            [
+              "الـ AI كيما صاحبك اللي يحكي في كلّ شي بثقة، الفرق إنّو أنا نعرف وقتاش نسكت ونطلب كاس تاي 😂 شتحب تعرف فيه؟",
+              "البرمجة؟ ساهلة يا صاحبي: شويّة كود، والباقي تغزر للـ écran وتسأل روحك «ياخي علاش كان يخدم قبل دقيقتين؟» 😄"
+            ],
+            [
+              "El AI kima sa7bek elli ya7ki fi kol chay b thi9a, el far9 ennou ana na3ref wa9tech neskot w notleb kes tay 😂 Ch't7eb ta3ref fih?",
+              "El barmaja? Sehla ya sa7bi: chwaya code, wel be9i toghzor lel écran w tes2el rou7ek «ya5i 3lech ken ye5dem 9bal d9i9tin?» 😄"
+            ]
+          );
+        }
+
+        // Projects / business ideas
+        if (/(بروجي|فكرة|مشروع|projet|fekra|idea|business|start)/.test(q)) {
+          return p(
+            [
+              "هاك 3 أفكار يفوّجو (ومربوحين إن شاء الله 😂): 1) براند مريولات بكلام تونسي يضحّك، 2) آب تورّيك وين أقرب صحن لبلابي باهي، 3) بوت يردّ على «بقدّاش؟» متاع البوتيكات! شكون عجبتك؟",
+              "فكرة خفيفة ومريقلة: باج تورّي القهاوي والبلايص المخبيّة متاع الفطور في تونس. ابدأ بها ساهلة بلاش تكسير راس! ☕",
+              "اسمعني مليح: أي مشروع ينجح كي يحلّ مشكل حقيقي لناس قريبة منك. عندك مهارة باهية ولا تحب نختارولك؟"
+            ],
+            [
+              "Hak 3 afkar yfawjou (w marbou7in nchallah 😂): 1) brand marioulet b klem tounsi ydha7ek, 2) app twarrik win a9rab s7an lablabi behi, 3) bot yradd 3la «b9adech?» mte3 el boutiques! Chkoun 3ejbetek?",
+              "Fekra 5fifa w mrigla: page twarri el 9hawi wel blayes el m5ebbiya mte3 el ftour fi tounes. Ebda biha sehla blech taksir ras! ☕",
+              "Esma3ni mli7: ay projet yanja7 ki y7ell mochkel 7a9i9i l nes 9riba menek. 3andek mahara behiya wala t7eb na5taroulek?"
+            ]
+          );
+        }
+
+        // Food & hunger
+        if (/(جعان|جوعان|ماكلة|لبلابي|كسكسي|بريك|كفتاجي|فريكاسي|ملاوي|قهوة|تاي|ji3an|mekla|lablabi|couscous|brik|kafteji|fricasse|mlawi|9ahwa|tay|food)/.test(q)) {
+          return p(
+            [
+              "يا وديّ سكّت خلّينا نحترمو اللحظة! صحن لبلابي سخون، هريسة، كمّون، زيت زيتون… واللي يقولك «ما ناكلش حارّ» هذا ما نعرفوهش! 🍲😂",
+              "البريكة لازم تقرمش كي تقرصها، والكسكسي لازم الناس الكلّ تسكت كي يهبط عالطاولة. توّا جوّعتني يا خويا!",
+              "ملاوي سخونة بالطن والهريسة والعظمة، ولا كفتاجي عند معلّم قديم؟ قوّل وين وتلقاني غادي! 😄",
+              "كاس قهوة في الحومة بـ دينار ونص يحلّلك مشاكل العالم الكلّ… وزيادة! ☕"
+            ],
+            [
+              "Ya weddi sokket 5allina na7termou ella7dha! S7an lablabi s5oun, harissa, kammoun, zit zitouna… weli y9oullek «ma nekelch 7ar» hedha ma na3rfouhch! 🍲😂",
+              "El brika lezem t9armech ki ta9rosha, wel couscous lezem ennes el kol teskot ki yahbet 3al tawla. Tawa jawwa3tni ya khouya!",
+              "Mlawi s5ouna bel thon wel harissa wel 3adhma, wala kafteji 3and m3allem 9dim? 9oul win w tal9ani ghadi! 😄",
+              "Kes 9ahwa fel 7ouma y7ellek machekel el 3alem el kol… w zieda! ☕"
+            ]
+          );
+        }
+
+        // Football
+        if (/(الترجي|الإفريقي|النجم|الصفاقسي|كورة|ماتش|داربي|match|foot|derby|est|ca|ess|css)/.test(q)) {
+          return p(
+            [
+              "في الكورة أنا برّا اللعبة… ماعنديش نيّة نكسّر تليفوني الأحمر على بينالتي فيها ما يتقال! 😂 شكون يلعب؟ ⚽",
+              "والله أحلى حاجة في الماتش: كاس قهوة، التحليل متاع صحاب القهوة، وتفريق في الدقيقة 88. الجوّ هذاك ما يتشرّاش! 😄"
+            ],
+            [
+              "Fel koura ana barra ella3ba… ma 3andich niya nkasser telifouni el a7mar 3la penalty fiha ma yet9al! 😂 Chkoun yal3eb? ⚽",
+              "Wallah a7la 7aja fel match: kes 9ahwa, el ta7lil mte3 s7ab el 9ahwa, w tfari9 fedd9i9a 88. El jaw hedheka ma yetechrach! 😄"
+            ]
+          );
+        }
+
+        // Thanks
+        if (/(شكرا|يعطيك الصحة|بارك الله|عيشك|chokran|ya3tik el sa7a|3aychek|merci|thanks)/.test(q)) {
+          return p(
+            [
+              "عيشك يا غالي! كان عندك حاجة أخرى احكي، القهوة مازالت سخونة. ☕❤️",
+              "بلاش مزيّة يا بطل، المرّة الجاية جيبلنا معاك كعبتين مقروض وتولّي أمورنا عسل! 😄"
+            ],
+            [
+              "3aychek ya ghali! Ken 3andek 7aja o5ra a7ki, el 9ahwa mazelt s5ouna. ☕❤️",
+              "Blech mziya ya batal, el marra el jeya jibelna m3ak ka3btin ma9roudh w twalli omourna 3sal! 😄"
+            ]
+          );
+        }
+
+        // Short yes/no/ok acknowledgements
+        if (/^(باهي|اي|إي|ايه|لا|مريقل|صحيح|والله|تمام|ok|behi|ey|eh|le|mrigel|s7i7|wallah)[!?.،\s]*$/i.test(raw)) {
+          return p(
+            [
+              "مريقل يا خويا! مالا شنيّا الخطوة الجاية؟",
+              "تمام، أمورنا منظّمة! زيدني كلمة ولا حكاية نكمّلو نحكيو فيها.",
+              "أيوا هكا! نحب الناس اللي تدخل في الموضوع طول.",
+              "والله عندك الحق… وقولّي توّا آش عندك في راسك؟"
+            ],
+            [
+              "Mrigel ya khouya! Mela chniya el khatwa el jeya?",
+              "Tamam, omourna mnadhma! Zidni kelma wala 7keya nkamlou na7kiw fiha.",
+              "Aywa hakka! N7eb ennes elli tod5ol fel mawdhou3 toul.",
+              "Wallah 3andek el 7a9… w 9olli tawa ech 3andek fi rasek?"
+            ]
+          );
+        }
+
+        // Rich, varied wled houma fallback pool (never repeats back-to-back!)
+        const snippet = raw.length > 36 ? raw.slice(0, 36) + "…" : raw;
+        return p(
+          [
+            `اسمعني مليح يا خويا، على «${snippet}»… خلّيها بسيطة بلاش تعقيد: تحب نلقاو لها حلّ ولا نفوّجو عليها؟`,
+            `والله كلمة باهية! أمّا زيد فسّرلي شويّة، راني نسمع فيك كيف صاحبك في الحومة.`,
+            `هاذي حكاية فيها ما يتقال! احكيلي شنوّة صار قبل، باش نعطيك الكلام الصحيح.`,
+            `شوف يا بطل، ما تصعّبهاش على روحك. إذا عندك سؤال محدّد اكتبهولي ديريكت وتو نجاوبك في ثانية!`,
+            `مرّة نقرا كلامك نقول فاهمك، مرّة نقول زيدني سطرين! عطيني الزبدة يا خويا 😄`,
+            `طبعاً يا صاحبي، معاك عالخط! كمّل احكي وما تخبّي شي.`,
+            `والله ما نكذبش عليك، عجبني جوّك! زيد احكيلي على شنوّة تحب نوصلو.`,
+            `بصراحة هاذي تستاهل قعدة في القهوة موش ميساج واحد! أما هات اللي عندك توّا.`
+          ],
+          [
+            `Esma3ni mli7 ya khouya, 3la «${snippet}»… 5alliha basita blech ta39id: t7eb nal9aw lha 7all wala nfawjou 3liha?`,
+            `Wallah kelma behiya! Ama zid fasserli chwaya, rani nesma3 fik kif sa7bek fel 7ouma.`,
+            `Hedhi 7keya fiha ma yet9al! A7kili chnouwa sar 9bal, bech na3tik el klem ess7i7.`,
+            `Chouf ya batal, ma tsa33ebhech 3la rou7ek. Idha 3andek sou2el mo7added ektebhouli direct w taw njewbek fi theniya!`,
+            `Marra na9ra klemek n9oul fahemek, marra n9oul zidni satrin! A3tini ezzebda ya khouya 😄`,
+            `Tab3an ya sa7bi, m3ak 3al khatt! Kammel a7ki w ma t5abbi chay.`,
+            `Wallah ma nekdhebch 3lik, 3jebni jawwek! Zid a7kili 3la chnouwa t7eb nousslou.`,
+            `Bsara7a hedhi testehel 9a3da fel 9ahwa mouch message we7ed! Ama het elli 3andek tawa.`
+          ]
+        );
+      }
+
+      // State (UI prefs in localStorage; user accounts & saved chats live in Firebase Auth + Firestore)
+      const PREFS_KEY = "bouhmid_ui_prefs_v1";
+      let state = {
+        lang: "ar",
+        isOpen: true,
+        user: null,
+        userUid: null,
+        currentId: null,
+        chats: []
+      };
+
+      try {
+        const saved = localStorage.getItem(PREFS_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          if (parsed.lang === "ar" || parsed.lang === "tn") state.lang = parsed.lang;
+          if (typeof parsed.isOpen === "boolean") state.isOpen = parsed.isOpen;
+        }
+      } catch (_) {}
+
+      let callTimerId = null;
+      let callSeconds = 0;
+
+      // DOM helpers
+      const $ = (id) => document.getElementById(id);
+      const saveUiPrefs = () => {
+        try {
+          localStorage.setItem(PREFS_KEY, JSON.stringify({
+            lang: state.lang,
+            isOpen: state.isOpen
+          }));
+        } catch (_) {}
+      };
+      const persist = (chatToSave = null) => {
+        saveUiPrefs();
+        if (chatToSave && window.BouhmidCloud && window.BouhmidCloud.getCurrentUser()) {
+          window.BouhmidCloud.saveConversation(chatToSave).catch((err) => {
+            console.warn("Could not sync chat:", err);
+          });
+        }
+      };
+
+      function showToast(msg) {
+        const el = $("toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        setTimeout(() => el.classList.remove("show"), 2200);
+      }
+
+      // Build SVG rotary dial holes (1-9, 0) cleanly outside the center button
+      function buildDialHoles() {
+        const container = $("dialHoles");
+        const cx = 205, cy = 184, radius = 58.5;
+        const labels = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "0"];
+        // Classic clockwise rotary layout leaving space for the metal finger stop
+        const startDeg = -55;
+        const stepDeg = -28;
+        labels.forEach((label, idx) => {
+          const angle = (startDeg + idx * stepDeg) * (Math.PI / 180);
+          const x = cx + radius * Math.cos(angle);
+          const y = cy + radius * Math.sin(angle);
+          const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+          g.setAttribute("class", "dial-hole");
+          g.setAttribute("role", "button");
+          g.setAttribute("aria-label", label);
+          const circle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+          circle.setAttribute("cx", x.toFixed(1));
+          circle.setAttribute("cy", y.toFixed(1));
+          circle.setAttribute("r", "11.2");
+          circle.setAttribute("fill", "#f8fbff");
+          circle.setAttribute("stroke", "#6d140b");
+          circle.setAttribute("stroke-width", "1.5");
+          const txt = document.createElementNS("http://www.w3.org/2000/svg", "text");
+          txt.setAttribute("x", x.toFixed(1));
+          txt.setAttribute("y", (y + 4.3).toFixed(1));
+          txt.setAttribute("text-anchor", "middle");
+          txt.setAttribute("fill", "#12241e");
+          txt.setAttribute("font-size", "12");
+          txt.setAttribute("font-weight", "800");
+          txt.setAttribute("font-family", "system-ui, sans-serif");
+          txt.textContent = label;
+          g.appendChild(circle);
+          g.appendChild(txt);
+          g.addEventListener("click", () => spinDial(idx + 1, label));
+          container.appendChild(g);
+        });
+      }
+
+      // Soft mechanical tick sound via Web Audio (optional)
+      function playTick() {
+        try {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) return;
+          const ctx = new AC();
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(620, ctx.currentTime);
+          osc.frequency.exponentialRampToValueAtTime(190, ctx.currentTime + 0.045);
+          gain.gain.setValueAtTime(0.06, ctx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.05);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start();
+          osc.stop(ctx.currentTime + 0.055);
+          setTimeout(() => ctx.close(), 120);
+        } catch (_) {}
+      }
+
+      function spinDial(step, label) {
+        playTick();
+        const plate = $("dialPlate");
+        const swing = 45 + step * 18;
+        plate.style.transform = `rotate(${swing}deg)`;
+        setTimeout(() => {
+          plate.style.transform = `rotate(0deg)`;
+        }, 280);
+        showToast(state.lang === "ar" ? `نزلت على: ${label}` : `Nzelt 3la: ${label}`);
+      }
+
+      // Apply translations & RTL/LTR direction
+      function applyLang() {
+        const t = I18N[state.lang];
+        document.documentElement.lang = t.lang;
+        document.documentElement.dir = t.dir;
+        document.documentElement.dataset.script = state.lang;
+        document.title = t.title;
+
+        $("wall").setAttribute("aria-label", t.wallAria);
+        $("signBtn").setAttribute("aria-label", t.signAria);
+        $("dialCenterBtn").setAttribute("aria-label", t.dialAria);
+        $("backDoorBtn").setAttribute("aria-label", t.backAria);
+
+        $("langBtn").textContent = t.langBtn;
+        $("heroTitle").textContent = t.heroTitle;
+        $("heroSub").textContent = t.heroSub;
+        $("introText").innerHTML = t.intro;
+        $("emailLabel").textContent = t.emailLabel;
+        $("loginBtnText").textContent = t.loginBtn;
+        $("openBrowserLink").textContent = t.openBrowser;
+        $("authMenuBtn").textContent = state.userUid ? t.signOut : t.signInGoogle;
+        $("guestMain").textContent = t.guestMain;
+        $("guestSub").textContent = t.guestSub;
+        $("termsText").textContent = t.terms;
+        $("aboutDoorBtn").textContent = t.aboutBtn;
+        $("chatTitle").textContent = t.chatTitle;
+        $("msgInput").placeholder = t.msgPlaceholder;
+        $("sendBtn").textContent = t.send;
+        $("demoFooter").textContent = t.demoFooter;
+        $("callStatusText").textContent = t.callActive;
+        $("signHint").textContent = t.signHint;
+
+        document.querySelectorAll("[data-i18n]").forEach((el) => {
+          const key = el.getAttribute("data-i18n");
+          if (t[key]) el.textContent = t[key];
+        });
+
+        updateOpenStateUI();
+        updateUserBadge();
+        renderMessages();
+      }
+
+      function updateOpenStateUI() {
+        const t = I18N[state.lang];
+        const calling = document.body.dataset.calling === "true";
+        $("signBtn").dataset.open = String(state.isOpen);
+        $("signText").textContent = state.isOpen ? t.signOpen : t.signClosed;
+        $("counterPill").dataset.open = String(state.isOpen);
+        $("counterText").textContent = state.isOpen ? t.counterOpen : t.counterClosed;
+        $("statusBanner").textContent = state.isOpen ? t.bannerOpen : t.bannerClosed;
+        $("dialCenterBtn").dataset.open = String(state.isOpen);
+
+        if (calling) {
+          $("dialMainText").textContent = t.dialCallingMain;
+          $("dialSubText").textContent = t.dialCallingSub;
+        } else if (state.isOpen) {
+          $("dialMainText").textContent = t.dialOpenMain;
+          $("dialSubText").textContent = t.dialOpenSub;
+        } else {
+          $("dialMainText").textContent = "13:00";
+          $("dialSubText").textContent = t.dialClosedSub;
+        }
+      }
+
+      function updateUserBadge() {
+        const t = I18N[state.lang];
+        if (state.user) {
+          $("chatUserBadge").textContent = state.user + t.onlineSuffix;
+        } else {
+          $("chatUserBadge").textContent = t.guestBadge;
+        }
+        $("authMenuBtn").textContent = state.userUid ? t.signOut : t.signInGoogle;
+      }
+
+      function getCurrentChat() {
+        let chat = state.chats.find((c) => c.id === state.currentId);
+        if (!chat) {
+          chat = {
+            id: "c_" + Date.now(),
+            title: "",
+            createdAt: new Date().toISOString(),
+            messages: []
+          };
+          state.chats.unshift(chat);
+          state.currentId = chat.id;
+        }
+        return chat;
+      }
+
+      function enterChat(userEmail = null) {
+        if (typeof userEmail === 'string' && userEmail) state.user = userEmail;
+        if (!state.currentId) getCurrentChat();
+        document.body.dataset.page = "chat";
+        updateUserBadge();
+        renderMessages();
+        persist();
+        setTimeout(() => $("msgInput").focus(), 100);
+      }
+
+      function renderMessages() {
+        const t = I18N[state.lang];
+        const container = $("messages");
+        const chat = state.chats.find((c) => c.id === state.currentId);
+        container.innerHTML = "";
+
+        if (!chat || chat.messages.length === 0) {
+          const empty = document.createElement("div");
+          empty.className = "empty-state";
+          const h2 = document.createElement("h2");
+          h2.textContent = t.emptyTitle;
+          const p = document.createElement("p");
+          p.textContent = t.emptyDesc;
+          const chips = document.createElement("div");
+          chips.className = "chips";
+          t.chips.forEach((prompt) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "chip";
+            btn.textContent = prompt;
+            btn.addEventListener("click", () => sendMessage(prompt));
+            chips.appendChild(btn);
+          });
+          empty.appendChild(h2);
+          empty.appendChild(p);
+          empty.appendChild(chips);
+          container.appendChild(empty);
+          return;
+        }
+
+        chat.messages.forEach((m) => {
+          const div = document.createElement("div");
+          div.className = "msg " + (m.role === "user" ? "mine" : "his");
+          const body = document.createElement("div");
+          body.textContent = m.text;
+          const meta = document.createElement("span");
+          meta.className = "msg-meta";
+          meta.textContent = m.time || "";
+          div.appendChild(body);
+          div.appendChild(meta);
+          container.appendChild(div);
+        });
+
+        container.scrollTop = container.scrollHeight;
+      }
+
+      function formatTime() {
+        const now = new Date();
+        return now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+      }
+
+      let isSending = false;
+
+      async function sendMessage(rawText) {
+        const text = (rawText || "").trim();
+        if (!text || isSending) return;
+        isSending = true;
+        const sendBtn = $("sendBtn");
+        sendBtn.disabled = true;
+
+        const chat = getCurrentChat();
+        if (!chat.title) chat.title = text.slice(0, 36);
+        chat.messages.push({ role: "user", text, time: formatTime() });
+        $("msgInput").value = "";
+        renderMessages();
+        persist(chat);
+
+        // Typing indicator
+        const container = $("messages");
+        const typing = document.createElement("div");
+        typing.className = "msg his";
+        typing.setAttribute("aria-label", I18N[state.lang].typingLabel);
+        typing.innerHTML = '<div class="typing"><span></span><span></span><span></span></div>';
+        container.appendChild(typing);
+        container.scrollTop = container.scrollHeight;
+
+        let reply = "";
+        try {
+          const history = chat.messages.slice(-16).map((m) => ({
+            role: m.role,
+            text: m.text
+          }));
+          const resp = await fetch("/api/chat", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ lang: state.lang, messages: history })
+          });
+          if (resp.ok) {
+            const data = await resp.json();
+            if (data && typeof data.reply === "string" && data.reply.trim()) {
+              reply = data.reply.trim();
+            }
+          }
+        } catch (_) {}
+
+        if (!reply) {
+          reply = generateBouhmidReply(text, state.lang);
+        }
+
+        chat.messages.push({ role: "assistant", text: reply, time: formatTime() });
+        renderMessages();
+        persist(chat);
+        isSending = false;
+        sendBtn.disabled = false;
+        $("msgInput").focus();
+      }
+
+      // Simulated voice call
+      function toggleCall() {
+        const calling = document.body.dataset.calling === "true";
+        if (calling) {
+          stopCall();
+        } else {
+          if (!state.isOpen) {
+            state.isOpen = true;
+          }
+          enterChat(state.user);
+          document.body.dataset.calling = "true";
+          callSeconds = 0;
+          $("callTimer").textContent = "00:00";
+          playTick();
+          clearInterval(callTimerId);
+          callTimerId = setInterval(() => {
+            callSeconds++;
+            const m = String(Math.floor(callSeconds / 60)).padStart(2, "0");
+            const s = String(callSeconds % 60).padStart(2, "0");
+            $("callTimer").textContent = `${m}:${s}`;
+          }, 1000);
+          updateOpenStateUI();
+
+          const chat = getCurrentChat();
+          const greeting = I18N[state.lang].callStartMsg;
+          const last = chat.messages[chat.messages.length - 1];
+          if (!last || last.text !== greeting) {
+            chat.messages.push({ role: "assistant", text: greeting, time: formatTime() });
+            renderMessages();
+            persist(chat);
+          }
+        }
+      }
+
+      function stopCall() {
+        document.body.dataset.calling = "false";
+        clearInterval(callTimerId);
+        callTimerId = null;
+        updateOpenStateUI();
+        showToast(I18N[state.lang].callEndToast);
+      }
+
+      function openPastModal() {
+        const list = $("pastList");
+        list.innerHTML = "";
+        const valid = state.chats.filter((c) => c.messages.length > 0);
+        if (valid.length === 0) {
+          const p = document.createElement("p");
+          p.textContent = I18N[state.lang].noPast;
+          list.appendChild(p);
+        } else {
+          valid.forEach((c) => {
+            const btn = document.createElement("button");
+            btn.type = "button";
+            btn.className = "past-item";
+            const info = document.createElement("div");
+            const strong = document.createElement("strong");
+            strong.textContent = c.title || I18N[state.lang].newChat;
+            const small = document.createElement("small");
+            small.textContent = `${c.messages.length} msgs · ${new Date(c.createdAt).toLocaleDateString()}`;
+            info.appendChild(strong);
+            info.appendChild(small);
+            btn.appendChild(info);
+            btn.addEventListener("click", () => {
+              state.currentId = c.id;
+              enterChat(state.user);
+              $("pastDlg").close();
+            });
+            list.appendChild(btn);
+          });
+        }
+        $("pastDlg").showModal();
+      }
+
+      function openShareModal() {
+        const chat = state.chats.find((c) => c.id === state.currentId);
+        const lastHis = chat && [...chat.messages].reverse().find((m) => m.role === "assistant");
+        $("shareQuote").textContent = lastHis ? lastHis.text : I18N[state.lang].defaultShare;
+        $("shareDlg").showModal();
+      }
+
+      // Wire events
+      buildDialHoles();
+      applyLang();
+
+      $("langBtn").addEventListener("click", () => {
+        state.lang = state.lang === "ar" ? "tn" : "ar";
+        applyLang();
+        persist();
+      });
+
+      $("signBtn").addEventListener("click", () => {
+        state.isOpen = !state.isOpen;
+        if (!state.isOpen && document.body.dataset.calling === "true") stopCall();
+        updateOpenStateUI();
+        persist();
+      });
+
+      $("dialCenterBtn").addEventListener("click", () => {
+        toggleCall();
+      });
+
+      async function handleGoogleSignIn(enterAfter = true) {
+        const t = I18N[state.lang];
+        $("emailErr").textContent = "";
+        $("openBrowserLink").style.display = "none";
+        if (!window.BouhmidCloud) {
+          $("emailErr").textContent = t.authErr;
+          return null;
+        }
+        try {
+          const res = await window.BouhmidCloud.signInWithGoogle();
+          if (res && res.user) {
+            state.user = res.user.displayName || res.user.email || "Google";
+            state.userUid = res.user.uid;
+            showToast(t.signedInToast);
+            // Save any in-session guest chat into Firestore once signed in
+            const current = state.chats.find((c) => c.id === state.currentId);
+            if (current && current.messages && current.messages.length > 0) {
+              persist(current);
+            }
+            updateUserBadge();
+            if (enterAfter) enterChat(state.user);
+            return res.user;
+          }
+          return null;
+        } catch (err) {
+          $("emailErr").textContent = t.authErr;
+          showToast(t.authErr);
+          if (err && err.openInBrowserUrl) {
+            const a = $("openBrowserLink");
+            a.href = err.openInBrowserUrl;
+            a.style.display = "block";
+          }
+          return null;
+        }
+      }
+
+      $("loginBtn").addEventListener("click", () => handleGoogleSignIn(true));
+
+      $("authMenuBtn").addEventListener("click", async () => {
+        const t = I18N[state.lang];
+        if (state.userUid && window.BouhmidCloud) {
+          await window.BouhmidCloud.signOutUser();
+          state.user = null;
+          state.userUid = null;
+          state.chats = [];
+          state.currentId = null;
+          getCurrentChat();
+          updateUserBadge();
+          renderMessages();
+          showToast(t.signedOutToast);
+        } else {
+          await handleGoogleSignIn(false);
+        }
+      });
+
+      $("guestBtn").addEventListener("click", () => {
+        $("emailErr").textContent = "";
+        enterChat(state.user);
+      });
+
+      function bindCloudAuth() {
+        if (!window.BouhmidCloud) return;
+        window.BouhmidCloud.ensureLocalhostRedirect();
+        window.BouhmidCloud.subscribeConversations((user, remoteChats) => {
+          if (user) {
+            state.user = user.displayName || user.email || "Google";
+            state.userUid = user.uid;
+            if (remoteChats.length > 0) {
+              state.chats = remoteChats;
+              if (!state.chats.find((c) => c.id === state.currentId)) {
+                state.currentId = state.chats[0].id;
+              }
+            }
+          } else {
+            state.user = null;
+            state.userUid = null;
+          }
+          updateUserBadge();
+          renderMessages();
+        });
+      }
+
+      if (window.BouhmidCloud) {
+        bindCloudAuth();
+      } else {
+        window.addEventListener("bouhmid-cloud-ready", bindCloudAuth, { once: true });
+      }
+
+      $("aboutDoorBtn").addEventListener("click", () => $("aboutDlg").showModal());
+      $("backDoorBtn").addEventListener("click", () => {
+        document.body.dataset.page = "door";
+        $("menuPopover").classList.remove("open");
+      });
+
+      $("menuBtn").addEventListener("click", (e) => {
+        e.stopPropagation();
+        $("menuPopover").classList.toggle("open");
+      });
+
+      document.addEventListener("click", () => {
+        $("menuPopover").classList.remove("open");
+      });
+
+      $("newChatMenu").addEventListener("click", () => {
+        const chat = { id: "c_" + Date.now(), title: "", createdAt: new Date().toISOString(), messages: [] };
+        state.chats.unshift(chat);
+        state.currentId = chat.id;
+        renderMessages();
+        persist();
+      });
+
+      $("pastMenu").addEventListener("click", async () => {
+        if (!state.userUid && window.BouhmidCloud) {
+          const u = await handleGoogleSignIn(false);
+          if (!u) return;
+        }
+        openPastModal();
+      });
+      $("shareMenu").addEventListener("click", openShareModal);
+      $("aboutMenu").addEventListener("click", () => $("aboutDlg").showModal());
+      $("callMenu").addEventListener("click", toggleCall);
+      $("clearMenu").addEventListener("click", async () => {
+        const toDelete = [...state.chats];
+        state.chats = [];
+        state.currentId = null;
+        getCurrentChat();
+        renderMessages();
+        saveUiPrefs();
+        if (window.BouhmidCloud && window.BouhmidCloud.getCurrentUser()) {
+          await Promise.all(
+            toDelete.map((c) => window.BouhmidCloud.removeConversation(c.id).catch(() => {}))
+          );
+        }
+        showToast(I18N[state.lang].clearedToast);
+      });
+
+      $("micCallBtn").addEventListener("click", toggleCall);
+      $("hangupBtn").addEventListener("click", stopCall);
+
+      $("chatForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        sendMessage($("msgInput").value);
+      });
+
+      $("copyShareBtn").addEventListener("click", () => {
+        const txt = $("shareQuote").textContent + "\n— بوحميد · شات جيبيتي البوزار";
+        navigator.clipboard?.writeText(txt).catch(() => {});
+        showToast(I18N[state.lang].copied);
+        $("shareDlg").close();
+      });
+
+      document.querySelectorAll("[data-close]").forEach((btn) => {
+        btn.addEventListener("click", () => btn.closest("dialog").close());
+      });
+
+      document.querySelectorAll("dialog").forEach((dlg) => {
+        dlg.addEventListener("click", (e) => {
+          if (e.target === dlg) dlg.close();
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
