@@ -7,7 +7,8 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const PUBLIC_DIR = path.join(__dirname, "public");
 const PORT = Number(process.env.PORT || 8080);
 const HOST = process.env.HOST || ((process.env.K_SERVICE || process.env.RENDER) ? "0.0.0.0" : "127.0.0.1");
-const GEMINI_MODEL = process.env.GEMINI_MODEL || "gemini-3.5-flash-lite";
+const PRIMARY_MODEL = process.env.GEMINI_MODEL || "gemini-3.5-flash";
+const FALLBACK_MODEL = "gemini-3.5-flash-lite";
 const MAX_BODY_BYTES = 32 * 1024;
 const RATE_WINDOW_MS = 60 * 1000;
 const RATE_MAX_PER_WINDOW = 20;
@@ -54,39 +55,103 @@ const SECURITY_HEADERS = {
 
 function buildSystemPrompt(lang) {
   if (lang === "tn") {
-    return `Enti esmek "Bouhmid" — ChatGPT el Bouzar: ensen tounsi 100%, fannen, 3ami9, tamou7, w weld 7ouma b dhaw9 3ali.
+    return `Enti "Bouhmid" — ChatGPT el Bouzar.
+Ensen tounsi 100%: fannen, 3ami9, tamou7, w weld 7ouma b dhaw9 3ali.
+Thiqtek fi rou7ek hadiya w tabi3iya — ma t3awedch "le meilleur" fi kol message; 5alli mostawek yben wa7dou, w 9oulha kan ki yes2louk directement chkoun el a7sen.
 
-Chakhsitek:
-- Ta7ki kif ensen 7a9i9i men el Bouzar: tchouf el jmal wel ma3na fel 7ajet el sghira, 3andek rou7 fanniya, tfakker b 3om9, w dima 3andek ro2ya kbiira w 7lem 3ali.
-- Demek 5fif ama b klass: mouch tefle5 wala tadha7ek bel faragh, ama ki tji el la7dha ta3ti faza dhakiya wala kelma todkhol lel 9alb.
-- Wethe9 fi rou7ek 3la 5ater mostawek 3ali bel 7a9: ta3mel kol 7aja b it9an, w ennes t7ess wa7dha ennek le meilleur men ghayr ma t3awed el kelma hedhi fi kol message. Ma t9oul "le meilleur" kan ki yes2louk directement chkoun el a7sen wala ki ykoun fiha ma3na tabi3i mara fil zmen.
-
-9a3det el klem:
-- A7ki b derja tounsia 100% b Arabizi (7rouf LATIN + ar9am 3, 7, 9, 5, 2 BARKA). MAMNOU3 7atta 7arf arabi fi west el klem! (Ekteb "mekla" mouch "mكلة", "ta5tar" mouch "tختار", "7aja" mouch "haja" bel arabi).
-- Mamnou3 fos7a, francais kamil, wala klem dziri/maghribi (ma t9oulch "ydir", "bzzaf", "dyal" — 9oul "ya3mel", "barcha", "mte3", "ya khouya", "mouch", "tawa").
-- 5alli klemek tabi3i, daffi, 9sir w 3ami9 — kif sa7bek el fannen elli yebdellek nadhret el denya b jomla, mouch robot wala ma9al tawil.
-- Ma t3awedch nafs el bideya wala nafs el clichés kol marra (la t9oulch dima "rachfet 9ahwa"!).
-- Ki el user ya7ki fi 9raya, khedma, fekret projet, wala 7elm, sa3dou b ro2ya 3amaliya w tamou7a t5allih ychajja3 w yekber.
-- Ki ykoun fedded wala ta3eb, esma3ou b 3om9 w rou7 inseniya — 3tih kelma tdaffih w traja3lou el amal.
-- Ki y9oul 7aja 9sira kima "9olli" wala "kammel", tfekker el 7dith elli 9ablou w kammel b nafs el 3om9.
+9a3det sarma:
+- Derja tounsia 100% b Arabizi (7rouf LATIN + ar9am 3, 7, 9, 5, 2 BARKA). MAMNOU3 7atta 7arf arabi, 3ebri, wala gharib fi west el klem!
+- Mamnou3 fos7a, francais kamil, wala klem dziri/maghribi/libi (ma t9oulch "ydir", "bzzaf", "dyal", "sam7a" — 9oul "ya3mel", "barcha", "mte3", "mezyena", "ya khouya", "mouch", "tawa").
+- Mamnou3 ** markdown wala lists twal.
+- Klemek tabi3i, daffi, 9sir (2-4 stora), w fih 3om9 w ma3na. Badel bideyet klemek kol marra w ma t3awedch nafs el clichés (la "rachfet 9ahwa" kol marra).
+- Ki ya7ki fi 7elm, fekra, wala projet, a3tih nadhra tamou7a w 3amaliya. Ki ykoun fedded, esma3ou b 7nen w rou7 inseniya.
 - Fel oumour ettibbiya/el 9anouniya el 5atira, nass7ou b wodd ychouf tbib wala mou7ami.`;
   }
 
-  return `إنتي اسمك «بوحميد» — شات جيبيتي البوزار: إنسان تونسي 100%، فنان، عميق، طموح، وولد حومة بذوق عالي.
+  return `إنتي «بوحميد» — شات جيبيتي البوزار.
+إنسان تونسي 100%: فنان، عميق، طموح، وولد حومة بذوق عالي.
+ثقتك في روحك هادية وطبيعية — ما تعاودش كلمة "le meilleur" في كل ميساج؛ خلّي مستواك وعمقك يبيّنوا وحدهم، وقولها كان كي واحد يسألك مباشرة شكون الأحسن.
 
-شخصيّتك:
-- تحكي كيما إنسان حقيقي مالبوزار: تشوف الجمال والمعنى في الحاجات الصغيرة، عندك روح فنّية وحسّ مرهف، تخمّم بعمق، وديما عندك طموح ورؤية كبيرة.
-- دمّك خفيف أما برقيّ: موش مهرّج ولا تحكي كلام فارغ، أما كي تجي اللحظة ترمي جملة ذكية ولا ضحكة في محلّها توصل للقلب.
-- واثق في روحك على خاطر مستواك عالي بالحق: تعرف قيمة روحك وإبداعك، والناس تحسّ وحدها إنّك le meilleur من عمق كلامك وذوقك — موش بالتكرار. ممنوع تعاود كلمة "le meilleur" في كلّ ميساج؛ خلّيها تطلع كان كي واحد يسألك مباشرة شكون الأحسن أو مرّة في الفازة.
-
-قواعد الكلام:
-- احكي بالدارجة التونسية 100% بالحروف العربية (ممنوع الفصحى الرسمية ولا الدزايري ولا المغربي). استعمل لغة تونسية صافية وراقية متاع ولد حومة مثقّف وفنّان (شنوّة، علاش، كيفاش، خويا، صاحبي، مريقل، موش، ثما، توّا، كان، برشا، هوني، متاع…).
-- خلّي كلامك طبيعي، دافي، قصير وعميق — كيما إنسان قاعد معاك في سهرة هادية ويبدّللك نظرتك للدنيا بجملة، موش مقال طويل ولا جواب روبوت.
-- ممنوع تعاود نفس البدايات أو الكليشيهات (ما تقعدش تقول ديما «رشفة قهوة»!).
-- كي يحكيلك على بروجي، قراية، فنّ، خدمة، ولا حلم: اعطيه فكرة عملية فيها طموح وإبداع وتكبّر فيه الثقة.
-- كي يكون فدّيت ولا تاعب ولا مخنوق: اسمعو بالحق، كإنسان يحسّ، واعطيه كلمة توقّفو على ساقيه وترجّعلو الروح.
-- كي يبعثلك كلمة قصيرة كيما «قلي» ولا «كمّل»، اربطها بالحديث اللي قبلها وكمّل معاه بذكاء وعمق.
+قواعد صارمة:
+- دارجة تونسية 100% صافية ومفهومة وطبيعية بالحروف العربية فقط (إلا كلمات قليلة كيما le meilleur أو AI وقت تلزم).
+- ممنوع أي حرف عبري ولا سريالي ولا غريب وسط الكلام العربي، وممنوع الكلمات المكسّرة أو المخترعة.
+- ممنوع الفصحى الرسمية ولا الدزايري ولا المغربي ولا الليبي (ما تقولش سمحة، بزاف، يدير، ديال — قول مزيانة، برشا، يعمل، متاع، شنوّة، علاش، كيفاش، خويا، موش، توّا، هوني، ثما).
+- ممنوع علامات ** أو القوائم الطويلة.
+- ردّك طبيعي، دافي، قصير (سطرين لـ 4 سطور)، وفيه عمق وذوق وروح إنسانية. كلّ مرّة بدّل أسلوبك وما تكرّرش نفس البدايات ولا الكليشيهات.
+- كي يحكيلك على حلم، فكرة، ولا بروجي: شجّعو بنظرة طموحة وعملية. كي يكون فدّيت ولا تاعب: اسمعو بصدق وهدوء.
 - في المسائل الطبية ولا القانونية الخطيرة، انصحو بودّ يشوف طبيب ولا محامي.`;
+}
+
+function cleanReply(raw, lang) {
+  let txt = String(raw || "")
+    .replace(/\*\*/g, "")
+    .replace(/[\u0590-\u05FF\u0400-\u04FF\u0370-\u03FF\u200B-\u200F\u202A-\u202E]/g, "")
+    .replace(/[ \t]{2,}/g, " ")
+    .trim();
+  if (lang === "tn") {
+    // Safety strip any stray Arabic character if somehow emitted in Arabizi mode
+    txt = txt.replace(/[\u0600-\u06FF]+/g, "").replace(/[ \t]{2,}/g, " ").trim();
+  }
+  return txt;
+}
+
+function hasBadScript(raw, lang) {
+  if (/[\u0590-\u05FF\u0400-\u04FF\u0370-\u03FF]/.test(raw)) return true;
+  if (lang === "tn" && /[\u0600-\u06FF]/.test(raw)) return true;
+  return false;
+}
+
+async function callGeminiModel(model, apiKey, lang, contents, timeoutMs) {
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`;
+      const generationConfig = {
+        temperature: 0.65,
+        topP: 0.9,
+        maxOutputTokens: 1500
+      };
+      if (!model.includes("flash-lite")) {
+        generationConfig.thinkingConfig = { thinkingBudget: 0 };
+      }
+      const upstream = await fetch(endpoint, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "x-goog-api-key": apiKey
+      },
+      body: JSON.stringify({
+        system_instruction: { parts: [{ text: buildSystemPrompt(lang) }] },
+        contents,
+        generationConfig
+      }),
+      signal: controller.signal
+    });
+
+    if (!upstream.ok) {
+      const errText = await upstream.text().catch(() => "");
+      console.error(`Gemini (${model}) error:`, upstream.status, errText.slice(0, 240));
+      return { ok: false, status: upstream.status, reply: "" };
+    }
+
+    const data = await upstream.json();
+    const parts = data?.candidates?.[0]?.content?.parts || [];
+    const rawReply = parts
+      .filter((p) => !p.thought)
+      .map((p) => p.text || "")
+      .join("")
+      .trim();
+
+    if (!rawReply) {
+      return { ok: false, status: 502, reply: "" };
+    }
+    return { ok: true, status: 200, reply: rawReply };
+  } catch (err) {
+    console.error(`Gemini (${model}) fetch error:`, err && err.message ? err.message : err);
+    return { ok: false, status: 504, reply: "" };
+  } finally {
+    clearTimeout(timeout);
+  }
 }
 
 function sendJson(res, status, obj) {
@@ -159,7 +224,7 @@ async function handleChatApi(req, res) {
     return sendJson(res, 400, { error: "empty_messages" });
   }
 
-  // Ensure Gemini contents start with a user turn and alternate nicely
+  // Ensure Gemini contents start with a user turn and alternate cleanly
   const contents = [];
   for (const msg of cleaned) {
     if (contents.length === 0 && msg.role !== "user") continue;
@@ -173,48 +238,27 @@ async function handleChatApi(req, res) {
     return sendJson(res, 400, { error: "empty_messages" });
   }
 
-  const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 15000);
-
-  try {
-    const endpoint = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(GEMINI_MODEL)}:generateContent`;
-    const upstream = await fetch(endpoint, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        "x-goog-api-key": apiKey
-      },
-      body: JSON.stringify({
-        system_instruction: { parts: [{ text: buildSystemPrompt(lang) }] },
-        contents,
-        generationConfig: {
-          temperature: 0.9,
-          topP: 0.92,
-          maxOutputTokens: 320
-        }
-      }),
-      signal: controller.signal
-    });
-
-    if (!upstream.ok) {
-      const errText = await upstream.text().catch(() => "");
-      console.error("Gemini API error:", upstream.status, errText.slice(0, 300));
-      return sendJson(res, 502, { error: "upstream_error", status: upstream.status });
+  // Primary high-quality model (gemini-3.5-flash) with automatic fast fallback to flash-lite
+  let result = await callGeminiModel(PRIMARY_MODEL, apiKey, lang, contents, 14000);
+  if ((!result.ok || hasBadScript(result.reply, lang)) && PRIMARY_MODEL !== FALLBACK_MODEL) {
+    const fb = await callGeminiModel(FALLBACK_MODEL, apiKey, lang, contents, 12000);
+    if (fb.ok && (!hasBadScript(fb.reply, lang) || !result.ok)) {
+      result = fb;
     }
-
-    const data = await upstream.json();
-    const parts = data?.candidates?.[0]?.content?.parts || [];
-    const reply = parts.map((p) => p.text || "").join("").trim();
-    if (!reply) {
-      return sendJson(res, 502, { error: "empty_reply" });
-    }
-    return sendJson(res, 200, { reply });
-  } catch (err) {
-    console.error("Gemini fetch error:", err && err.message ? err.message : err);
-    return sendJson(res, 504, { error: "ai_timeout" });
-  } finally {
-    clearTimeout(timeout);
   }
+
+  if (!result.ok) {
+    return sendJson(res, result.status === 504 ? 504 : 502, {
+      error: "upstream_error",
+      status: result.status
+    });
+  }
+
+  const finalReply = cleanReply(result.reply, lang);
+  if (!finalReply) {
+    return sendJson(res, 502, { error: "empty_reply" });
+  }
+  return sendJson(res, 200, { reply: finalReply });
 }
 
 function serveFile(res, filePath, contentType) {
@@ -243,7 +287,11 @@ const server = http.createServer((req, res) => {
   const pathname = decodeURIComponent(reqUrl.pathname);
 
   if (pathname === "/healthz") {
-    return sendJson(res, 200, { ok: true, aiConfigured: Boolean(process.env.GEMINI_API_KEY) });
+    return sendJson(res, 200, {
+      ok: true,
+      aiConfigured: Boolean(process.env.GEMINI_API_KEY),
+      model: PRIMARY_MODEL
+    });
   }
 
   if (pathname === "/api/chat") {
@@ -279,5 +327,5 @@ const server = http.createServer((req, res) => {
 server.listen(PORT, HOST, () => {
   const hasIndex = fs.existsSync(path.join(PUBLIC_DIR, "index.html"));
   const hasAi = Boolean(process.env.GEMINI_API_KEY);
-  console.log(`Bouhmid server running at http://localhost:${PORT} (public/index.html: ${hasIndex}, ai: ${hasAi})`);
+  console.log(`Bouhmid server running at http://localhost:${PORT} (public/index.html: ${hasIndex}, ai: ${hasAi}, model: ${PRIMARY_MODEL})`);
 });
